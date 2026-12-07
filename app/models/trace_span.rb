@@ -9,10 +9,8 @@
 class TraceSpan < Sqlx::Base
   extend StorageBatch
 
-  # The number of days the trace store keeps spans.
   RETENTION_DAYS = 7
 
-  # OTLP kind integers and status codes, stored as their labels.
   KIND_LABELS = {
     1 => "internal",
     2 => "server",
@@ -155,7 +153,6 @@ class TraceSpan < Sqlx::Base
       row.nil? ? 0 : row["total"]
     end
 
-    # The newest stored span start for the health endpoint's freshness field.
     def latest_start
       row = row_by_sql("SELECT MAX(start_unix_nano) AS latest FROM trace_spans")
       row.nil? ? nil : row["latest"]

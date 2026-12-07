@@ -13,19 +13,13 @@ module Snails
 
     def self.table
       [
-        # The app's freshness controller adds the demo fields to the framework's
-        # liveness answer. The name avoids the core's Snails::HealthController.
+        # The name avoids the core's Snails::HealthController.
         get("/up", DemoHealthController, :show),
-        # POST /v1/traces is OTLP ingest; the path is fixed by the protocol.
         post("/v1/traces", Ingest::TracesController, :create),
         # The private query agent sends generated SQL here; it is not a public
         # browser route.
         post("/internal/queries", Internal::QueriesController, :create),
-        # Session routes — the demo has no login page; the UI sends the public
-        # demo operator token and gets a signed session cookie.
         *resource("/v1/session", SessionsController, :json, [ :show, :create, :destroy ]),
-        # The chat BFF proxies conversations to the private query agent. The
-        # browser paths use /v1/chat; the upstream agent uses /v1.
         *resources("/v1/chat/conversations", Chat::ConversationsController, :json, [ :index, :create, :show ],
           constraints: { id: CONVERSATION_ID_FORMAT }),
         post("/v1/chat/conversations/:id/messages", Chat::MessagesController, :create,
@@ -38,16 +32,11 @@ module Snails
           as: :mock_agent_conversations, constraints: { id: CONVERSATION_ID_FORMAT }),
         post("/mock-agent/v1/conversations/:id/messages", MockAgent::MessagesController, :create,
           as: :mock_agent_message, constraints: { id: CONVERSATION_ID_FORMAT }),
-        # GET/POST /traces and GET /traces/:id are Trail's trace API.
         *resources("/traces", TracesController, :json, [ :index, :create, :show ]),
-        # GET /logs is the log page's read path. The log transport drops its
-        # own request line and the trace filter drops its trace.
         get("/logs", LogsController, :index),
         # GET /demo/work is the driver's loopback workload. It is not a browser
         # route; the controller checks the operator token and X-Forwarded-* headers.
         get("/demo/work", DemoWorkController, :show),
-        # POST /demo/traffic runs one demo driver cycle now. The session and
-        # Origin guard match the other state-changing demo routes.
         post("/demo/traffic", DemoTrafficController, :create)
       ]
     end

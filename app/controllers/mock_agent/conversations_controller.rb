@@ -1,6 +1,3 @@
-# The dev/test mock query agent's conversation HTTP surface: list, create,
-# and show. The message route has its own MessagesController.
-#
 # The routes mirror the private agent contract. The mock runs the suggested SQL
 # through the app's ReadOnlyQuery service, so the SQL execution trace is the
 # same as the live path.

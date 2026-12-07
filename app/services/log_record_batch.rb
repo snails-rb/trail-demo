@@ -50,8 +50,6 @@ class LogRecordBatch
     exception.empty? ? fields : fields.merge(exception)
   end
 
-  # The resource values the log table has dedicated columns for stay out of
-  # the field bag; the rest (version, revision, environment) stay queryable.
   def resource_fields(resource)
     resource.reject { |key, _value| [ "service.name", "host.name", "process.pid" ].include?(key) }
   end

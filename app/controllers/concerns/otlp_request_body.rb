@@ -28,7 +28,6 @@ module OtlpRequestBody
     @parsed_body
   end
 
-  # Whether one request decodes to more spans than the contract allows.
   def too_many_spans?(rows)
     rows.length > SPAN_LIMIT
   end

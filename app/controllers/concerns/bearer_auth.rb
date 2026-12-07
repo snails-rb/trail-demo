@@ -4,8 +4,6 @@
 module BearerAuth
   private
 
-  # Authenticate the request. On failure the rejection filter ends the chain
-  # with 401; on success the ingest action can run.
   def authenticate_bearer!
     reject_unauthorized unless bearer_token_matches?(IngestToken.current)
   end

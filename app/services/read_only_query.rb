@@ -70,7 +70,6 @@ module ReadOnlyQuery
     private_class_method :new
   end
 
-  # Runs one SQL statement on a read-only connection.
   def self.run(sql, limit: DEFAULT_ROWS, timeout_s: DEFAULT_TIMEOUT_S)
     limit = DEFAULT_ROWS if limit.nil?
     timeout_s = DEFAULT_TIMEOUT_S if timeout_s.nil?

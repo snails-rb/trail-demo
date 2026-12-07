@@ -1,6 +1,3 @@
-# OTLP/HTTP traces ingest — POST /v1/traces.
-# Auth and the request envelope are shared with future OTLP endpoints; this
-# controller owns the traces decode and the span write.
 module Ingest
   class TracesController < BaseController
     def create

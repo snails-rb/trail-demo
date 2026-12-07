@@ -1,9 +1,3 @@
-# The browser-facing chat BFF conversation routes: list, create, and show.
-# Session auth and the upstream response mapping live in BaseController; the
-# message route has its own MessagesController.
-#
-# The public paths use `/v1/chat/conversations`; the upstream agent uses
-# `/v1/conversations`. The BFF keeps the browser contract stable.
 module Chat
   class ConversationsController < BaseController
     before_action :reject_cross_origin_write!, only: :create

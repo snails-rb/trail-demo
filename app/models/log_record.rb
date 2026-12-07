@@ -16,7 +16,6 @@ class LogRecord < Sqlx::Base
     message fields schema_version
   ].freeze
 
-  # The number of days the demo keeps its own log rows.
   RETENTION_DAYS = 7
 
   class << self

@@ -6,7 +6,6 @@ class DemoTrafficController < ApplicationController
   before_action :authenticate_session!
   before_action :reject_cross_origin_write!
 
-  # POST /demo/traffic — enqueue one demo driver cycle.
   def create
     ActiveJob.enqueue(DemoTrafficJob)
     render(json: { job: "queued" }, status: :accepted)
