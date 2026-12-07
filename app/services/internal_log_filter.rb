@@ -1,4 +1,4 @@
-# The log sink's filter: Trail's own requests and delivery/maintenance jobs
+# The log sink's filter: internal requests and delivery/maintenance jobs
 # are not demo data. The filter wraps the storage transport, so the storage
 # adapter only maps and writes the records it receives.
 #

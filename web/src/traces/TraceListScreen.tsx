@@ -111,7 +111,7 @@ export function TraceListScreen({ filters, onFiltersChange }: TraceListScreenPro
       <div>
         <h1 className="text-page-title font-semibold text-ink">Traces</h1>
         <p className="mt-1 max-w-3xl text-ui text-ink-muted">
-          Trail's own requests and jobs, recorded by the framework.
+          Trail's internal requests and jobs, recorded by the framework.
         </p>
       </div>
 

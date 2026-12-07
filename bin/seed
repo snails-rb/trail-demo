@@ -1,7 +1,7 @@
 #!/bin/bash
 # Post the 20-trace development/test fixture to a running local app. It stays
-# a plain ingest request; the app's own routes and database are not bypassed.
-# The live demo never runs this: it uses its own traces and the demo driver.
+# a plain ingest request; the app's routes and database are not bypassed.
+# The live demo never runs this; it uses its traces and the demo driver.
 # The fixture times move to the seed time so a local session keeps the curated
 # traces instead of letting them age out.
 set -euo pipefail

@@ -47,8 +47,8 @@ Snails.time_zone = "UTC"
 #     token: Snails.app.otlp_token!
 #   )
 
-# Log sink — the demo writes its own request, job, and app logs into
-# log_records. InternalLogFilter drops Trail's own traffic; LogRecordTransport
+# Log sink — the demo writes request, job, and app logs into
+# log_records. InternalLogFilter drops internal traffic; LogRecordTransport
 # stores the kept batch through LogRecordBatch. The log API and the query
 # agent read the same table. A fixed host name keeps the rows stable across
 # container restarts.
@@ -61,15 +61,15 @@ Snails.logger.transport = InternalLogFilter.new(LogRecordTransport.new(account_i
 ActiveJob.queue_adapter = ActiveJob::DatabaseQueue
 
 # Retention — one daily run for finished queue rows, one for trace spans, and
-# one for the app's own log rows. The scheduler enqueues the job and the worker
+# one for app log rows. The scheduler enqueues the job and the worker
 # thread runs it; the log prune runs after the trace prune so the two deletes
 # do not meet in the same second.
 ActiveJob.recurring(Snails::Queue::PruneJob, 1.day)
 ActiveJob.recurring(PruneTraceSpansJob, schedule: "0 12 * * *")
 ActiveJob.recurring(PruneLogRecordsJob, schedule: "0 13 * * *")
 
-# Demo driver — a real app workload runs every 30 seconds. It reads the app's
-# own log and trace tables, enqueues the demo jobs, and leaves a
+# Demo driver — real demo traffic runs every 30 seconds. It reads the app's
+# log and trace tables, enqueues the demo jobs, and leaves a
 # normal/slow/error trail. Test mode and the browser tests disable it; a
 # deployment sets DEMO_DRIVER=1. The deploy runbook runs one POST /demo/traffic
 # after boot so the live demo is not empty before the first interval.
@@ -93,8 +93,8 @@ Snails.cors = Snails::Cors::Policy.new(
 # Chat agent — `Snails.app.mock_agent?` is the mode rule. Development and
 # test use the in-app mock; production points the BFF at the private agent.
 
-# Tracing — Trail sends its own request, database, and job traces to the ingest
-# endpoint. The trace policy keeps the collector's own routes, internal jobs,
+# Tracing — Trail sends its request, database, and job traces to the ingest
+# endpoint. The trace policy keeps the collector routes, internal jobs,
 # queue, and log-table spans out of that stream. Tracing stays off when either
 # value is absent; the test harness uses a file capture instead so the
 # live-server cases can inspect the trace.

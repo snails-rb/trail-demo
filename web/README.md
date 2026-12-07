@@ -1,6 +1,6 @@
 # trail-web
 
-The React single-page app for Trail. It has a live log page with a chat for the app's own logs, a trace list, and a trace waterfall with a span inspector. Development and tests can seed synthetic logs and traces; the live demo uses its own activity.
+The React single-page app for Trail. It has a live log page with a chat over the app's logs, a trace list, and a trace waterfall with a span inspector. Development and tests can seed synthetic logs and traces; the live demo generates its own logs and traces.
 
 ## Run
 

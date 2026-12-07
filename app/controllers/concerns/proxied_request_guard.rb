@@ -1,5 +1,5 @@
 # The loopback-route guard: the public proxy adds X-Forwarded-* headers, so a
-# request carrying any of them came through the proxy and is not the app's own
+# request carrying any of them came through the proxy and is not a
 # local caller. One header set is shared so an endpoint cannot guard only one
 # header and leave another path open.
 module ProxiedRequestGuard

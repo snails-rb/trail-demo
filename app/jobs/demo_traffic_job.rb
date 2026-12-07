@@ -1,5 +1,5 @@
-# The demo driver's normal cycle. It calls the app's own loopback workload so
-# the log stream carries real request lines, reads the app's own tables, and
+# The demo driver's normal cycle. It calls the loopback workload route so
+# the log stream carries real request lines, reads the app's tables, and
 # enqueues the demo jobs. The slow and failed jobs are real queue work; their
 # logs and traces carry the slow and error shapes the demo needs. The driver
 # runs on its own schedule and is also triggered by POST /demo/traffic.
