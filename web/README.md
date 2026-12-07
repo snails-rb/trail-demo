@@ -4,10 +4,10 @@ The React single-page app for Trail. It has a live log page with a chat for the 
 
 ## Run
 
-From the repo root, copy `config/dev.env.example` to `config/dev.env`, run `snails migrate apply`, and install dependencies once:
+From the repo root, copy `.env.development.example` to `.env.development`, run `snails migrate apply`, and install dependencies once:
 
 ```sh
-cp config/dev.env.example config/dev.env
+cp .env.development.example .env.development
 snails migrate apply
 npm --prefix web ci
 ```

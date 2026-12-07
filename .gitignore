@@ -11,8 +11,8 @@
 /web/.env
 /web/.env.local
 
-# Local development settings — copied from config/dev.env.example, exported by bin/dev.
-/config/dev.env
+# Local development settings — copied from .env.development.example, exported by bin/dev.
+/.env.development
 
 # Web dependencies and build/test output — generated, not source.
 /web/node_modules/

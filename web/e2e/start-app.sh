@@ -1,6 +1,6 @@
 #!/bin/bash
 # Start the real app for the browser tests. The binary is started directly so
-# it never reads the developer's config/dev.env; the test owns its token,
+# it never reads the developer's .env.development; the test owns its token,
 # database, and port.
 set -euo pipefail
 
