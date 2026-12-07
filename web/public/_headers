@@ -1,0 +1,5 @@
+# Trace detail pages stay out of search results; the list and About stay
+# indexable. A placeholder matches one path segment, so this covers
+# /traces/<trace-id> and leaves /traces itself alone.
+/traces/:trace_id
+  X-Robots-Tag: noindex

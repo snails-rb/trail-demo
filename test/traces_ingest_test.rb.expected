@@ -1,0 +1,30 @@
+ok accepts the OTLP traces fixture from the snails framework and stores its spans
+ok rejects a missing or wrong bearer token
+ok rejects a proxied ingest request when loopback only is on
+ok accepts a lowercase bearer scheme
+ok rejects a non-JSON content type
+ok rejects invalid JSON
+ok rejects a body without the OTLP envelope
+ok accepts an empty OTLP batch
+ok rejects a malformed attribute entry
+ok rejects a body over the byte limit
+ok rejects a request over the OTLP span limit
+ok rejects a span with invalid values
+ok rejects a span id with a collection shape
+ok rejects a span with an invalid link
+ok serves the trace list and trace detail
+ok filters the trace list by service and limit
+ok rejects a scalar filter with a collection shape
+ok filters the trace list by root error and any error
+ok filters the trace list by time range
+ok filters the trace list by duration
+ok filters the trace list by root status and operation
+ok pages the trace list with a cursor
+ok hides internal traces unless include_internal is set
+ok matches internal table roots by exact name or suffix
+ok returns service and operation facets
+ok rejects invalid search parameters
+ok ignores an unknown query parameter
+ok answers 404 for a malformed or unknown trace id
+ok answers the CORS preflight
+ok prunes spans past the retention window

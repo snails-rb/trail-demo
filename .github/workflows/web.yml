@@ -1,0 +1,138 @@
+name: Web
+
+# The React trace UI gate. The check job covers types, pure functions, and the
+# production build. The e2e job builds the native app once and drives the real
+# list-to-waterfall flow in Chromium. Both run on PRs that can change the UI or
+# the trace API it reads.
+on:
+  pull_request:
+    paths:
+      - "web/**"
+      - "app/**"
+      - "config/**"
+      - "db/**"
+      - "test/**"
+      - "pins.toml"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: web-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run pure-function tests
+        run: npm run test:unit
+
+      - name: Build
+        run: npm run build
+
+  e2e:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The native build needs the documented compiler, SQLite, and timezone
+      # packages. Playwright installs its own browser dependencies next.
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev \
+            libjemalloc-dev sqlite3 tzdata curl tar
+
+      # The e2e job builds the app through the installed CLI, so the pin must
+      # be readable before the CLI exists. Read pins.toml directly.
+      - name: Load tool pins
+        run: |
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import tomllib
+
+          with open("pins.toml", "rb") as pins:
+              for key, value in tomllib.load(pins).items():
+                  print(f"{key}={value}")
+          PY
+
+      - name: Install the pinned snails CLI
+        run: |
+          installer="$RUNNER_TEMP/install-snails.sh"
+          curl -fsSL https://raw.githubusercontent.com/snails-rb/snails/main/install.sh -o "$installer"
+          if [[ $SNALS_REV =~ ^[0-9a-f]{40}$ ]]; then
+            bash "$installer" --rev "$SNALS_REV"
+          else
+            bash "$installer" --version "$SNALS_REV"
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        env:
+          SNAILS_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify the installed CLI is the pin
+        run: |
+          version="$(snails version)"
+          echo "$version"
+          if [[ $SNALS_REV =~ ^[0-9a-f]{40}$ ]]; then
+            [[ $version == *"${SNALS_REV:0:7}"* ]] || {
+              echo "installed CLI does not report $SNALS_REV: $version" >&2
+              exit 1
+            }
+          else
+            [[ $version == *"$SNALS_REV"* ]] || {
+              echo "installed CLI is not $SNALS_REV: $version" >&2
+              exit 1
+            }
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Install Chromium
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: Cache the spinel toolchain
+        id: cache-spinel
+        uses: actions/cache@v4
+        with:
+          path: .spinel
+          key: spinel-build-${{ runner.os }}-${{ env.SPINEL_REV }}
+
+      # Playwright's webServer builds the app when build/bin/trail-demo is
+      # missing. The cache keeps toolchain setup cheap on repeat runs.
+      - name: Run browser tests
+        working-directory: web
+        run: npm run test:e2e
+        env:
+          SNAILS_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

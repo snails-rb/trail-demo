@@ -1,0 +1,84 @@
+# Local single-host shape: the app image and an optional Caddy edge.
+#
+# The deployed demo does not use the proxy profile: the public UI is served by
+# Cloudflare Pages and the API is a kamal-proxy route.
+#
+# `bin/compose up -d` starts the app on 127.0.0.1:3000. The proxy profile
+# adds Caddy for a self-hosted UI and API edge:
+#
+#   bin/compose --profile proxy up -d
+#
+# Caddy reads deploy/Caddyfile, serves web/dist as the static UI, and uses the
+# Cloudflare Origin CA certificate under deploy/origin (gitignored). Build the
+# UI before starting the proxy.
+#
+# The sqlite database lives in ./storage on the host — bin/compose creates
+# it as your user (bare `docker compose`: run `mkdir -p storage` first).
+# The container runs as PUID:PGID (your user's ids, default 1000), so the
+# files stay yours and the host can run migrations and backups against
+# them directly.
+# The pin build args are required: bin/compose supplies the current pins, and
+# a bare `docker compose` without them fails instead of building an old pin.
+# Values in .env are interpolated here; never commit .env.
+services:
+  app:
+    build:
+      context: .
+      args:
+        SPINEL_REV: ${SPINEL_REV:?SPINEL_REV is required (run bin/compose or set it)}
+        SNALS_REV: ${SNALS_REV:?SNALS_REV is required (run bin/compose or set it)}
+        APP_NAME: ${APP_NAME:-trail-demo}
+    image: ${APP_IMAGE:-trail-demo:local}
+    restart: unless-stopped
+    # Docker's local driver keeps 100MB per container (20m x 5, compressed).
+    logging:
+      driver: local
+      options:
+        max-size: "20m"
+        max-file: "5"
+        compress: "true"
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      SNAILS_ENV: production
+      PORT: "3000"
+      DATABASE_PATH: /snails/storage/production.sqlite3
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-}
+      SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-604800}
+      TRAIL_OPERATOR_TOKEN: ${TRAIL_OPERATOR_TOKEN:-}
+      TRAIL_INGEST_TOKEN: ${TRAIL_INGEST_TOKEN:-}
+      TRAIL_INGEST_LOOPBACK_ONLY: ${TRAIL_INGEST_LOOPBACK_ONLY:-1}
+      TRAIL_OTLP_ENDPOINT: ${TRAIL_OTLP_ENDPOINT:-http://127.0.0.1:3000}
+      TRAIL_SAMPLE_RATE: ${TRAIL_SAMPLE_RATE:-1.0}
+      TRAIL_CORS_ORIGINS: ${TRAIL_CORS_ORIGINS:-https://trail-demo.snails-rb.org}
+      HOST_NAME: ${HOST_NAME:-trail-demo}
+      DEMO_DRIVER: ${DEMO_DRIVER:-1}
+    volumes:
+      - ./storage:/snails/storage
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/up"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  caddy:
+    profiles: ["proxy"]
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web/dist:/srv/web:ro
+      - ./deploy/origin:/etc/caddy/origin:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:

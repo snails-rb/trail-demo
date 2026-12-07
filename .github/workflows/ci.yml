@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  pull_request:
+    paths-ignore:
+      - '**/*.md'
+  # A pull_request-only workflow cannot be checked before a PR exists, so a
+  # change to this file itself needs a manual run as its own verification.
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # The spinel pin is a short rev, so the CLI expands it through the commits
+  # API on every fresh runner. The shared runner IP's unauthenticated
+  # 60/hour budget answers 403 under load, and the resolver then falls back
+  # to a source build. A read-only token is enough for this lookup.
+  SNAILS_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  test:
+    name: integration tests
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The documented Linux packages: compiler and headers for the native
+      # build, the SQLite client the migration runner calls, tzdata, and the
+      # download tools the installer uses. pkg-config and libffi-dev are for
+      # the source-build fallback the toolchain resolver uses when the
+      # commits API rate limit denies the short spinel pin.
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev \
+            libjemalloc-dev sqlite3 tzdata curl tar
+
+      # The tests run the installed distribution named by the pin, never a
+      # source checkout (SNAILS_DIR). The pin may be a release version or a
+      # full edge rev, and install.sh takes --version for the former and
+      # --rev for the latter. Download first so a failed fetch fails this
+      # step instead of feeding an empty pipe to bash.
+      - name: Install the pinned snails CLI
+        run: |
+          pin="$(python3 -c 'import tomllib; print(tomllib.load(open("pins.toml", "rb"))["SNALS_REV"])')"
+          echo "SNALS_PIN=$pin" >> "$GITHUB_ENV"
+          installer="$RUNNER_TEMP/install-snails.sh"
+          curl -fsSL https://raw.githubusercontent.com/snails-rb/snails/main/install.sh -o "$installer"
+          if [[ $pin =~ ^[0-9a-f]{40}$ ]]; then
+            bash "$installer" --rev "$pin"
+          else
+            bash "$installer" --version "$pin"
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      # The tests run the installed CLI, so a dist that does not match the
+      # pin would verify the wrong engine. A version pin prints its version;
+      # an edge pin prints the short rev.
+      - name: Verify the installed CLI is the pin
+        run: |
+          version="$(snails version)"
+          echo "$version"
+          if [[ $SNALS_PIN =~ ^[0-9a-f]{40}$ ]]; then
+            [[ $version == *"${SNALS_PIN:0:7}"* ]] || {
+              echo "installed CLI does not report $SNALS_PIN: $version" >&2
+              exit 1
+            }
+          else
+            [[ $version == *"$SNALS_PIN"* ]] || {
+              echo "installed CLI is not $SNALS_PIN: $version" >&2
+              exit 1
+            }
+          fi
+
+      # The test database is built from db/schema.sql; prove the dump still
+      # matches the migration files before the build and the suite run.
+      - name: Verify the schema dump
+        run: snails migrate verify
+
+      - name: Run bin/test
+        run: bin/test

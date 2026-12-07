@@ -1,0 +1,27 @@
+# Public demo edge: static UI on one host and the API on another. Cloudflare
+# proxies both hosts; Caddy presents the Cloudflare Origin CA certificate.
+# Put origin.pem and origin.key under deploy/origin on the host (gitignored).
+#
+# The UI host serves web/dist and falls back to index.html for SPA paths.
+# Trace detail pages are noindex; the list and About stay indexable.
+#
+# The API host closes /v1/traces at the edge. The app also rejects proxied
+# ingest with TRAIL_INGEST_LOOPBACK_ONLY=1, so a visitor cannot submit traces.
+
+trail-demo.snails-rb.org {
+	tls /etc/caddy/origin.pem /etc/caddy/origin.key
+	root * /srv/web
+	try_files {path} /index.html
+	file_server
+	@traceDetail path_regexp traceDetail `^/traces/[0-9a-f]{32}/?$`
+	header @traceDetail X-Robots-Tag "noindex"
+	encode gzip
+}
+
+trail-demo-api.snails-rb.org {
+	tls /etc/caddy/origin.pem /etc/caddy/origin.key
+	@ingest path /v1/traces
+	respond @ingest 404
+	reverse_proxy app:3000
+	encode gzip
+}

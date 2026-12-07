@@ -1,0 +1,14 @@
+ok login sets a session cookie without the operator token
+ok wrong operator token is unauthorized
+ok login rejects missing, blank, or non-string tokens
+ok login without an allowed origin is forbidden
+ok login rejects a non-json body
+ok session status without a cookie is unauthenticated
+ok session status with a valid cookie is authenticated
+ok tampered cookie is not authenticated
+ok expired token is not authenticated
+ok logout without an allowed origin is forbidden
+ok logout clears the cookie
+ok trace API requires a session
+ok trace API rejects a tampered session
+ok workload requires a session

@@ -1,0 +1,8 @@
+ok answers a suggested question with SQL and a trace id
+ok answers the first live question after one demo cycle
+ok chat requires a demo session
+ok mock agent requires a bearer token
+ok rejects an invalid conversation id
+ok rejects a non-JSON message body
+ok rejects a missing or non-scalar message
+ok rejects a disallowed origin

@@ -1,0 +1,16 @@
+class TraceSpan
+  KIND_LABELS: Hash[Integer, String]
+  STATUS_LABELS: Hash[Integer, String]
+  ERROR_STATUS_CODE: Integer
+  TRACE_ID_PATTERN: Regexp
+  SPAN_ID_PATTERN: Regexp
+  RETENTION_DAYS: Integer
+
+  def received_at: () -> Time
+
+  def self.retention_cutoff: () -> Time
+  def self.status_code_for: (String label) -> Integer?
+  def self.trace_summaries: (TraceSearch query) -> Array[Hash[String, untyped]]
+  def self.trace_facets: (TraceSearch query) -> Hash[Symbol, Array[String]]
+  def self.count_stored_since: (Time cutoff) -> Integer
+end

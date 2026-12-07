@@ -1,0 +1,6 @@
+ok does not send health-check or trace-reader requests back to itself
+ok drops a route-miss 404 trace
+ok drops the ingest request trace
+ok sends the trace workload app span, database span with SQL text, and job span back to itself
+ok sends the internal read-only query span with the SQL statement
+ok sends the chat, mock agent, and SQL spans in one trace

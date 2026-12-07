@@ -1,0 +1,21 @@
+class TraceSearch
+  class Invalid < StandardError
+  end
+
+  attr_reader from_nano: Integer?
+  attr_reader to_nano: Integer?
+  attr_reader before_start_nano: Integer?
+  attr_reader before_trace_id: String?
+  attr_reader service: String?
+  attr_reader operation: String?
+  attr_reader status_code: Integer?
+  attr_reader error_scope: String?
+  attr_reader min_duration_nano: Integer?
+  attr_reader max_duration_nano: Integer?
+  attr_reader limit: Integer
+  attr_reader include_internal: bool
+
+  def self.from_form: (TraceSearchForm form, ?now: Time) -> TraceSearch
+  def fetch_limit: () -> Integer
+  def next_cursor: (untyped row) -> String
+end

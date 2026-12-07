@@ -1,0 +1,3 @@
+ok drops internal requests, jobs, and route misses
+ok keeps demo requests, the workload job, and app events
+ok keeps the batch id when a record is filtered

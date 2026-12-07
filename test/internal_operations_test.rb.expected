@@ -1,0 +1,6 @@
+ok matches internal controller actions
+ok keeps the message actions out of the internal requests
+ok derives stored root names from the route table
+ok maps every internal controller action to a route
+ok matches internal table queries by exact name or suffix
+ok matches internal roots with the shared table rule

@@ -1,0 +1,13 @@
+ok drops a queue table database span
+ok drops a queue child and keeps the trace database span
+ok keeps a trace table database span
+ok drops a log_records database span
+ok drops the log reader request trace
+ok drops the chat polling trace
+ok keeps the chat message trace
+ok keeps the mock agent message trace
+ok drops the trace delivery job trace
+ok keeps the demo workload job trace
+ok drops a route-miss 404 trace
+ok keeps a matched 404 trace
+ok keeps a trace fragment without a root

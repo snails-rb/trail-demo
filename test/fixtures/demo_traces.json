@@ -1,0 +1,4293 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "checkout-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.8.2"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "checkout-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2000"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000001",
+              "name": "POST /checkout/:id/pay",
+              "kind": 2,
+              "startTimeUnixNano": "1795938847835998457",
+              "endTimeUnixNano": "1795938847935998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/checkout/8421/pay"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/checkout/:id/pay"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "690391b6"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "checkouts"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "pay"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795938847865998457",
+                  "name": "payment.attempt",
+                  "attributes": [
+                    {
+                      "key": "attempt",
+                      "value": {
+                        "intValue": "1"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000002",
+              "name": "auth.authorize",
+              "kind": 1,
+              "startTimeUnixNano": "1795938847837998457",
+              "endTimeUnixNano": "1795938847841998457",
+              "attributes": [
+                {
+                  "key": "auth.strategy",
+                  "value": {
+                    "stringValue": "bearer"
+                  }
+                },
+                {
+                  "key": "auth.scopes",
+                  "value": {
+                    "stringValue": "checkout:write"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000001"
+            },
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000003",
+              "name": "SELECT carts",
+              "kind": 3,
+              "startTimeUnixNano": "1795938847845998457",
+              "endTimeUnixNano": "1795938847860998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT carts"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM carts WHERE customer_id = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000001"
+            },
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000004",
+              "name": "tax.calculate",
+              "kind": 1,
+              "startTimeUnixNano": "1795938847867998457",
+              "endTimeUnixNano": "1795938847875998457",
+              "attributes": [
+                {
+                  "key": "tax.region",
+                  "value": {
+                    "stringValue": "US-CA"
+                  }
+                },
+                {
+                  "key": "tax.rate",
+                  "value": {
+                    "doubleValue": 0.0825
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000001"
+            },
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000005",
+              "name": "payment.charge",
+              "kind": 3,
+              "startTimeUnixNano": "1795938847875998457",
+              "endTimeUnixNano": "1795938847920998457",
+              "attributes": [
+                {
+                  "key": "payment.provider",
+                  "value": {
+                    "stringValue": "stripe"
+                  }
+                },
+                {
+                  "key": "payment.method",
+                  "value": {
+                    "stringValue": "card"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "payments.example.com"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "443"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795938847953998457",
+                  "name": "exception",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "PaymentDeclinedError"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "card declined"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "app/services/payment_gateway.rb:88:in 'charge'\napp/controllers/checkouts_controller.rb:42:in 'pay'"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "card declined"
+              },
+              "parentSpanId": "0000000000000001"
+            },
+            {
+              "traceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "spanId": "0000000000000006",
+              "name": "INSERT orders",
+              "kind": 3,
+              "startTimeUnixNano": "1795938847922998457",
+              "endTimeUnixNano": "1795938847931998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "INSERT orders"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "INSERT INTO orders (customer_id, total_cents) VALUES (?, ?)"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "billing-worker"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.4.0"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "billing-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2001"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "0000000000000101",
+              "name": "BillingChargeJob process",
+              "kind": 5,
+              "startTimeUnixNano": "1795938762835998457",
+              "endTimeUnixNano": "1795938764635998457",
+              "attributes": [
+                {
+                  "key": "messaging.system",
+                  "value": {
+                    "stringValue": "snails"
+                  }
+                },
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "default"
+                  }
+                },
+                {
+                  "key": "snails.job.name",
+                  "value": {
+                    "stringValue": "BillingChargeJob"
+                  }
+                },
+                {
+                  "key": "snails.job.id",
+                  "value": {
+                    "intValue": "97847"
+                  }
+                },
+                {
+                  "key": "snails.job.attempt",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "snails.queue.wait_ms",
+                  "value": {
+                    "intValue": "120"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795938764335998457",
+                  "name": "job.retry",
+                  "attributes": [
+                    {
+                      "key": "attempt",
+                      "value": {
+                        "intValue": "2"
+                      }
+                    },
+                    {
+                      "key": "reason",
+                      "value": {
+                        "stringValue": "timeout"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "gateway timeout"
+              }
+            },
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "0000000000000102",
+              "name": "SELECT invoices",
+              "kind": 3,
+              "startTimeUnixNano": "1795938762855998457",
+              "endTimeUnixNano": "1795938764055998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT invoices"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "4"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM invoices WHERE status = ? LIMIT ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000101"
+            },
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "0000000000000103",
+              "name": "payment.gateway",
+              "kind": 3,
+              "startTimeUnixNano": "1795938764085998457",
+              "endTimeUnixNano": "1795938764615998457",
+              "attributes": [
+                {
+                  "key": "payment.provider",
+                  "value": {
+                    "stringValue": "adyen"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "payments.example.com"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "443"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795938765785998457",
+                  "name": "exception",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "UpstreamTimeoutError"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "upstream timeout"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "app/services/payment_gateway.rb:131:in 'post'\napp/jobs/billing_charge_job.rb:27:in 'perform'"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "upstream timeout"
+              },
+              "parentSpanId": "0000000000000101"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "catalog-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "2.1.0"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "catalog-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2002"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000002",
+              "spanId": "0000000000000201",
+              "name": "GET /catalog/products",
+              "kind": 2,
+              "startTimeUnixNano": "1795938677835998457",
+              "endTimeUnixNano": "1795938677847998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/catalog/products?page=1"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/catalog/products"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "dda76f2f"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "products"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "index"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000002",
+              "spanId": "0000000000000202",
+              "name": "cache.get",
+              "kind": 1,
+              "startTimeUnixNano": "1795938677836498457",
+              "endTimeUnixNano": "1795938677836998457",
+              "attributes": [
+                {
+                  "key": "cache.key",
+                  "value": {
+                    "stringValue": "catalog:products:page=1"
+                  }
+                },
+                {
+                  "key": "cache.hit",
+                  "value": {
+                    "boolValue": true
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000201"
+            },
+            {
+              "traceId": "c0000000000000000000000000000002",
+              "spanId": "0000000000000203",
+              "name": "SELECT products",
+              "kind": 3,
+              "startTimeUnixNano": "1795938677837998457",
+              "endTimeUnixNano": "1795938677844998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT products"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "25"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT id, name, price_cents FROM products WHERE active = ? LIMIT ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000201"
+            },
+            {
+              "traceId": "c0000000000000000000000000000002",
+              "spanId": "0000000000000204",
+              "name": "render.template",
+              "kind": 1,
+              "startTimeUnixNano": "1795938677845998457",
+              "endTimeUnixNano": "1795938677846798457",
+              "attributes": [
+                {
+                  "key": "template.name",
+                  "value": {
+                    "stringValue": "products/index"
+                  }
+                },
+                {
+                  "key": "template.cache_hit",
+                  "value": {
+                    "boolValue": true
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000201"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "auth-service"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "3.0.1"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "auth-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2003"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000003",
+              "spanId": "0000000000000301",
+              "name": "POST /auth/login",
+              "kind": 2,
+              "startTimeUnixNano": "1795938587835998457",
+              "endTimeUnixNano": "1795938587870998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/auth/login"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/auth/login"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "c66423c5"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "sessions"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "create"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000003",
+              "spanId": "0000000000000302",
+              "name": "SELECT users",
+              "kind": 3,
+              "startTimeUnixNano": "1795938587838998457",
+              "endTimeUnixNano": "1795938587858998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT users"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT id, email, password_digest FROM users WHERE email = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000301"
+            },
+            {
+              "traceId": "c0000000000000000000000000000003",
+              "spanId": "0000000000000303",
+              "name": "password.verify",
+              "kind": 1,
+              "startTimeUnixNano": "1795938587859998457",
+              "endTimeUnixNano": "1795938587868998457",
+              "attributes": [
+                {
+                  "key": "auth.strategy",
+                  "value": {
+                    "stringValue": "password"
+                  }
+                },
+                {
+                  "key": "auth.method",
+                  "value": {
+                    "stringValue": "bcrypt"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000301"
+            },
+            {
+              "traceId": "c0000000000000000000000000000003",
+              "spanId": "0000000000000304",
+              "name": "session.issue",
+              "kind": 1,
+              "startTimeUnixNano": "1795938587868998457",
+              "endTimeUnixNano": "1795938587870998457",
+              "attributes": [
+                {
+                  "key": "session.ttl_s",
+                  "value": {
+                    "intValue": "3600"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000301"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "search-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "0.9.4"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "search-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2004"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000004",
+              "spanId": "0000000000000401",
+              "name": "GET /search",
+              "kind": 2,
+              "startTimeUnixNano": "1795938502835998457",
+              "endTimeUnixNano": "1795938505235998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/search?q=wireless"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/search"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "c5773230"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "search"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "index"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000004",
+              "spanId": "0000000000000402",
+              "name": "search.query",
+              "kind": 1,
+              "startTimeUnixNano": "1795938502845998457",
+              "endTimeUnixNano": "1795938504945998457",
+              "attributes": [
+                {
+                  "key": "search.index",
+                  "value": {
+                    "stringValue": "products"
+                  }
+                },
+                {
+                  "key": "search.hits",
+                  "value": {
+                    "intValue": "42"
+                  }
+                },
+                {
+                  "key": "search.term",
+                  "value": {
+                    "stringValue": "wireless"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000401"
+            },
+            {
+              "traceId": "c0000000000000000000000000000004",
+              "spanId": "0000000000000403",
+              "name": "SELECT products",
+              "kind": 3,
+              "startTimeUnixNano": "1795938504985998457",
+              "endTimeUnixNano": "1795938505135998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT products"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM products WHERE id IN (?, ?, ?)"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000401"
+            },
+            {
+              "traceId": "c0000000000000000000000000000004",
+              "spanId": "0000000000000404",
+              "name": "cache.set",
+              "kind": 1,
+              "startTimeUnixNano": "1795938505135998457",
+              "endTimeUnixNano": "1795938505145998457",
+              "attributes": [
+                {
+                  "key": "cache.key",
+                  "value": {
+                    "stringValue": "search:wireless:page=1"
+                  }
+                },
+                {
+                  "key": "cache.ttl_s",
+                  "value": {
+                    "intValue": "60"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000401"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "orders-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.7.3"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "orders-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2005"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000005",
+              "spanId": "0000000000000501",
+              "name": "GET /orders/:id",
+              "kind": 2,
+              "startTimeUnixNano": "1795938417835998457",
+              "endTimeUnixNano": "1795938417838998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/orders/9931"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/orders/:id"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "404"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "0d688532"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "show"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 0
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000005",
+              "spanId": "0000000000000502",
+              "name": "SELECT orders",
+              "kind": 3,
+              "startTimeUnixNano": "1795938417836498457",
+              "endTimeUnixNano": "1795938417838298457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT orders"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM orders WHERE id = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000501"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "notification-worker"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.2.8"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "notify-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2006"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000006",
+              "spanId": "0000000000000601",
+              "name": "EmailReceiptJob process",
+              "kind": 5,
+              "startTimeUnixNano": "1795938332835998457",
+              "endTimeUnixNano": "1795938332841998457",
+              "attributes": [
+                {
+                  "key": "messaging.system",
+                  "value": {
+                    "stringValue": "snails"
+                  }
+                },
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "default"
+                  }
+                },
+                {
+                  "key": "snails.job.name",
+                  "value": {
+                    "stringValue": "EmailReceiptJob"
+                  }
+                },
+                {
+                  "key": "snails.job.id",
+                  "value": {
+                    "intValue": "99899"
+                  }
+                },
+                {
+                  "key": "snails.job.attempt",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "snails.queue.wait_ms",
+                  "value": {
+                    "intValue": "10"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000006",
+              "spanId": "0000000000000602",
+              "name": "email.compose",
+              "kind": 1,
+              "startTimeUnixNano": "1795938332836498457",
+              "endTimeUnixNano": "1795938332838498457",
+              "attributes": [
+                {
+                  "key": "template.name",
+                  "value": {
+                    "stringValue": "receipt"
+                  }
+                },
+                {
+                  "key": "email.format",
+                  "value": {
+                    "stringValue": "html"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000601"
+            },
+            {
+              "traceId": "c0000000000000000000000000000006",
+              "spanId": "0000000000000603",
+              "name": "SMTP send",
+              "kind": 3,
+              "startTimeUnixNano": "1795938332838998457",
+              "endTimeUnixNano": "1795938332841498457",
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "smtp.example.com"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "587"
+                  }
+                },
+                {
+                  "key": "email.subject",
+                  "value": {
+                    "stringValue": "Your receipt"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000601"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "inventory-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.1.5"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "inventory-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2007"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000007",
+              "spanId": "0000000000000701",
+              "name": "PATCH /inventory/:sku",
+              "kind": 2,
+              "startTimeUnixNano": "1795938242835998457",
+              "endTimeUnixNano": "1795938243055998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "PATCH"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/inventory/SKU-4821"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/inventory/:sku"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "bda3bff1"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "inventory"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "update"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000007",
+              "spanId": "0000000000000702",
+              "name": "validate.stock",
+              "kind": 1,
+              "startTimeUnixNano": "1795938242836998457",
+              "endTimeUnixNano": "1795938242839998457",
+              "attributes": [
+                {
+                  "key": "stock.on_hand",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "stock.reserved",
+                  "value": {
+                    "intValue": "4"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000701"
+            },
+            {
+              "traceId": "c0000000000000000000000000000007",
+              "spanId": "0000000000000703",
+              "name": "UPDATE inventory",
+              "kind": 3,
+              "startTimeUnixNano": "1795938242845998457",
+              "endTimeUnixNano": "1795938243025998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "UPDATE inventory"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "UPDATE inventory SET reserved = reserved + ? WHERE sku = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000701"
+            },
+            {
+              "traceId": "c0000000000000000000000000000007",
+              "spanId": "0000000000000704",
+              "name": "cache.invalidate",
+              "kind": 1,
+              "startTimeUnixNano": "1795938243030998457",
+              "endTimeUnixNano": "1795938243032998457",
+              "attributes": [
+                {
+                  "key": "cache.key",
+                  "value": {
+                    "stringValue": "inventory:SKU-4821"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000701"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "checkout-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.8.2"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "checkout-2"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2008"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000008",
+              "spanId": "0000000000000801",
+              "name": "POST /checkout/:id/pay",
+              "kind": 2,
+              "startTimeUnixNano": "1795938157835998457",
+              "endTimeUnixNano": "1795938158685998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/checkout/9002/pay"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/checkout/:id/pay"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "500"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "920c1e17"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "checkouts"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "pay"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795938158535998457",
+                  "name": "exception",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "PaymentGatewayUnavailable"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "payment gateway unavailable"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "app/services/payment_gateway.rb:154:in 'call'\napp/controllers/checkouts_controller.rb:42:in 'pay'"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "payment gateway unavailable"
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000008",
+              "spanId": "0000000000000802",
+              "name": "auth.authorize",
+              "kind": 1,
+              "startTimeUnixNano": "1795938157836998457",
+              "endTimeUnixNano": "1795938157839998457",
+              "attributes": [
+                {
+                  "key": "auth.strategy",
+                  "value": {
+                    "stringValue": "bearer"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000801"
+            },
+            {
+              "traceId": "c0000000000000000000000000000008",
+              "spanId": "0000000000000803",
+              "name": "SELECT carts",
+              "kind": 3,
+              "startTimeUnixNano": "1795938157840998457",
+              "endTimeUnixNano": "1795938157900998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT carts"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM carts WHERE customer_id = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000801"
+            },
+            {
+              "traceId": "c0000000000000000000000000000008",
+              "spanId": "0000000000000804",
+              "name": "payment.charge",
+              "kind": 3,
+              "startTimeUnixNano": "1795938157935998457",
+              "endTimeUnixNano": "1795938158635998457",
+              "attributes": [
+                {
+                  "key": "payment.provider",
+                  "value": {
+                    "stringValue": "stripe"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "payments.example.com"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "443"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795938158725998457",
+                  "name": "exception",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "PaymentGatewayUnavailable"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "gateway 503"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "app/services/payment_gateway.rb:143:in 'post'\napp/services/payment_gateway.rb:110:in 'charge'"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "gateway 503"
+              },
+              "parentSpanId": "0000000000000801"
+            },
+            {
+              "traceId": "c0000000000000000000000000000008",
+              "spanId": "0000000000000805",
+              "name": "INSERT payment_attempts",
+              "kind": 3,
+              "startTimeUnixNano": "1795938158655998457",
+              "endTimeUnixNano": "1795938158675998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "INSERT payment_attempts"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "INSERT INTO payment_attempts (order_id, status) VALUES (?, ?)"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000801"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "billing-worker"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.4.0"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "billing-2"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2009"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000009",
+              "spanId": "0000000000000901",
+              "name": "NightlyReconcileJob process",
+              "kind": 5,
+              "startTimeUnixNano": "1795938072835998457",
+              "endTimeUnixNano": "1795938078035998457",
+              "attributes": [
+                {
+                  "key": "messaging.system",
+                  "value": {
+                    "stringValue": "snails"
+                  }
+                },
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "default"
+                  }
+                },
+                {
+                  "key": "snails.job.name",
+                  "value": {
+                    "stringValue": "NightlyReconcileJob"
+                  }
+                },
+                {
+                  "key": "snails.job.id",
+                  "value": {
+                    "intValue": "96123"
+                  }
+                },
+                {
+                  "key": "snails.job.attempt",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "snails.queue.wait_ms",
+                  "value": {
+                    "intValue": "30"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000009",
+              "spanId": "0000000000000902",
+              "name": "SELECT invoices",
+              "kind": 3,
+              "startTimeUnixNano": "1795938072935998457",
+              "endTimeUnixNano": "1795938075735998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT invoices"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1200"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM invoices WHERE period = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000901"
+            },
+            {
+              "traceId": "c0000000000000000000000000000009",
+              "spanId": "0000000000000903",
+              "name": "report.build",
+              "kind": 1,
+              "startTimeUnixNano": "1795938075835998457",
+              "endTimeUnixNano": "1795938076135998457",
+              "attributes": [
+                {
+                  "key": "report.rows",
+                  "value": {
+                    "intValue": "1200"
+                  }
+                },
+                {
+                  "key": "report.format",
+                  "value": {
+                    "stringValue": "csv"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000901"
+            },
+            {
+              "traceId": "c0000000000000000000000000000009",
+              "spanId": "0000000000000904",
+              "name": "UPDATE invoices",
+              "kind": 3,
+              "startTimeUnixNano": "1795938076135998457",
+              "endTimeUnixNano": "1795938078035998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "UPDATE invoices"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "UPDATE invoices SET reconciled = ? WHERE id = ?"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795938081235998457",
+                  "name": "exception",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "DatabaseLockedError"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "database is locked"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "app/services/reconcile_report.rb:61:in 'mark_reconciled'\napp/jobs/nightly_reconcile_job.rb:19:in 'perform'"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "database is locked"
+              },
+              "parentSpanId": "0000000000000901"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "catalog-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "2.1.0"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "catalog-2"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2010"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c000000000000000000000000000000a",
+              "spanId": "0000000000000a01",
+              "name": "GET /catalog/products/:id",
+              "kind": 2,
+              "startTimeUnixNano": "1795937982835998457",
+              "endTimeUnixNano": "1795937982853998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/catalog/products/SKU-42"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/catalog/products/:id"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "500"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "8798483d"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "products"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "show"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 2,
+                "message": "catalog unavailable"
+              }
+            },
+            {
+              "traceId": "c000000000000000000000000000000a",
+              "spanId": "0000000000000a02",
+              "name": "SELECT product",
+              "kind": 3,
+              "startTimeUnixNano": "1795937982836998457",
+              "endTimeUnixNano": "1795937982851998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT product"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM product WHERE sku = ?"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795937982852998457",
+                  "name": "exception",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "DatabaseError"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "no such table: product"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "app/models/product.rb:14:in 'find_by_sku'\napp/controllers/products_controller.rb:28:in 'show'"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "no such table: product"
+              },
+              "parentSpanId": "0000000000000a01"
+            },
+            {
+              "traceId": "c000000000000000000000000000000a",
+              "spanId": "0000000000000a03",
+              "name": "render.error",
+              "kind": 1,
+              "startTimeUnixNano": "1795937982851998457",
+              "endTimeUnixNano": "1795937982852998457",
+              "attributes": [
+                {
+                  "key": "error.code",
+                  "value": {
+                    "stringValue": "catalog_unavailable"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000a01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "auth-service"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "3.0.1"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "auth-2"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2011"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c000000000000000000000000000000b",
+              "spanId": "0000000000000b01",
+              "name": "POST /auth/refresh",
+              "kind": 2,
+              "startTimeUnixNano": "1795937897835998457",
+              "endTimeUnixNano": "1795937897853998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/auth/refresh"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/auth/refresh"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "192d717c"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "sessions"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "refresh"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c000000000000000000000000000000b",
+              "spanId": "0000000000000b02",
+              "name": "SELECT sessions",
+              "kind": 3,
+              "startTimeUnixNano": "1795937897836998457",
+              "endTimeUnixNano": "1795937897841998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT sessions"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM sessions WHERE token_hash = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000b01"
+            },
+            {
+              "traceId": "c000000000000000000000000000000b",
+              "spanId": "0000000000000b03",
+              "name": "token.rotate",
+              "kind": 1,
+              "startTimeUnixNano": "1795937897841998457",
+              "endTimeUnixNano": "1795937897843998457",
+              "attributes": [
+                {
+                  "key": "session.ttl_s",
+                  "value": {
+                    "intValue": "3600"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000b01"
+            },
+            {
+              "traceId": "c000000000000000000000000000000b",
+              "spanId": "0000000000000b04",
+              "name": "AuditRefreshJob publish",
+              "kind": 4,
+              "startTimeUnixNano": "1795937897843998457",
+              "endTimeUnixNano": "1795937897844498457",
+              "attributes": [
+                {
+                  "key": "messaging.system",
+                  "value": {
+                    "stringValue": "snails"
+                  }
+                },
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "default"
+                  }
+                },
+                {
+                  "key": "snails.job.name",
+                  "value": {
+                    "stringValue": "AuditRefreshJob"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000b01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "search-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "0.9.4"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "search-2"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "staging"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2012"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c000000000000000000000000000000c",
+              "spanId": "0000000000000c01",
+              "name": "ReindexCatalogJob process",
+              "kind": 5,
+              "startTimeUnixNano": "1795937812835998457",
+              "endTimeUnixNano": "1795937816035998457",
+              "attributes": [
+                {
+                  "key": "messaging.system",
+                  "value": {
+                    "stringValue": "snails"
+                  }
+                },
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "default"
+                  }
+                },
+                {
+                  "key": "snails.job.name",
+                  "value": {
+                    "stringValue": "ReindexCatalogJob"
+                  }
+                },
+                {
+                  "key": "snails.job.id",
+                  "value": {
+                    "intValue": "91478"
+                  }
+                },
+                {
+                  "key": "snails.job.attempt",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "snails.queue.wait_ms",
+                  "value": {
+                    "intValue": "50"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c000000000000000000000000000000c",
+              "spanId": "0000000000000c02",
+              "name": "SELECT products",
+              "kind": 3,
+              "startTimeUnixNano": "1795937812845998457",
+              "endTimeUnixNano": "1795937813245998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT products"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "5000"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT id, name FROM products ORDER BY id LIMIT ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000c01"
+            },
+            {
+              "traceId": "c000000000000000000000000000000c",
+              "spanId": "0000000000000c03",
+              "name": "search.bulk_index",
+              "kind": 3,
+              "startTimeUnixNano": "1795937813255998457",
+              "endTimeUnixNano": "1795937815755998457",
+              "attributes": [
+                {
+                  "key": "search.index",
+                  "value": {
+                    "stringValue": "products-v2"
+                  }
+                },
+                {
+                  "key": "search.documents",
+                  "value": {
+                    "intValue": "5000"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000c01"
+            },
+            {
+              "traceId": "c000000000000000000000000000000c",
+              "spanId": "0000000000000c04",
+              "name": "index.swap",
+              "kind": 1,
+              "startTimeUnixNano": "1795937815785998457",
+              "endTimeUnixNano": "1795937815985998457",
+              "attributes": [
+                {
+                  "key": "search.alias",
+                  "value": {
+                    "stringValue": "products"
+                  }
+                },
+                {
+                  "key": "search.index",
+                  "value": {
+                    "stringValue": "products-v2"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000c01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "orders-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.7.3"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "orders-2"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2013"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c000000000000000000000000000000d",
+              "spanId": "0000000000000d01",
+              "name": "POST /refunds",
+              "kind": 2,
+              "startTimeUnixNano": "1795937727835998457",
+              "endTimeUnixNano": "1795937727975998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/refunds"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/refunds"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "500"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "4847db55"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "refunds"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "create"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 2,
+                "message": "refund rejected"
+              }
+            },
+            {
+              "traceId": "c000000000000000000000000000000d",
+              "spanId": "0000000000000d02",
+              "name": "validate.refund",
+              "kind": 1,
+              "startTimeUnixNano": "1795937727836998457",
+              "endTimeUnixNano": "1795937727838998457",
+              "attributes": [
+                {
+                  "key": "refund.reason",
+                  "value": {
+                    "stringValue": "customer_request"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000d01"
+            },
+            {
+              "traceId": "c000000000000000000000000000000d",
+              "spanId": "0000000000000d03",
+              "name": "SELECT payments",
+              "kind": 3,
+              "startTimeUnixNano": "1795937727839998457",
+              "endTimeUnixNano": "1795937727859998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT payments"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM payments WHERE order_id = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000d01"
+            },
+            {
+              "traceId": "c000000000000000000000000000000d",
+              "spanId": "0000000000000d04",
+              "name": "refund.gateway",
+              "kind": 3,
+              "startTimeUnixNano": "1795937727865998457",
+              "endTimeUnixNano": "1795937727965998457",
+              "attributes": [
+                {
+                  "key": "payment.provider",
+                  "value": {
+                    "stringValue": "stripe"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "payments.example.com"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "443"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795937727990998457",
+                  "name": "exception",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "RefundRejectedError"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "refund rejected by gateway"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "app/services/refund_gateway.rb:37:in 'refund'\napp/controllers/refunds_controller.rb:16:in 'create'"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "refund rejected by gateway"
+              },
+              "parentSpanId": "0000000000000d01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "notification-worker"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.2.8"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "notify-2"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2014"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c000000000000000000000000000000e",
+              "spanId": "0000000000000e01",
+              "name": "SendNotificationJob process",
+              "kind": 5,
+              "startTimeUnixNano": "1795937637835998457",
+              "endTimeUnixNano": "1795937642835998457",
+              "attributes": [
+                {
+                  "key": "messaging.system",
+                  "value": {
+                    "stringValue": "snails"
+                  }
+                },
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "default"
+                  }
+                },
+                {
+                  "key": "snails.job.name",
+                  "value": {
+                    "stringValue": "SendNotificationJob"
+                  }
+                },
+                {
+                  "key": "snails.job.id",
+                  "value": {
+                    "intValue": "99234"
+                  }
+                },
+                {
+                  "key": "snails.job.attempt",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "snails.queue.wait_ms",
+                  "value": {
+                    "intValue": "400"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 2,
+                "message": "push provider timed out"
+              }
+            },
+            {
+              "traceId": "c000000000000000000000000000000e",
+              "spanId": "0000000000000e02",
+              "name": "push.send",
+              "kind": 3,
+              "startTimeUnixNano": "1795937637935998457",
+              "endTimeUnixNano": "1795937642735998457",
+              "attributes": [
+                {
+                  "key": "push.provider",
+                  "value": {
+                    "stringValue": "apns"
+                  }
+                },
+                {
+                  "key": "device.platform",
+                  "value": {
+                    "stringValue": "ios"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795937642835998457",
+                  "name": "exception",
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "NetworkTimeoutError"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "APNs timeout"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "app/services/push_provider.rb:74:in 'deliver'\napp/jobs/send_notification_job.rb:38:in 'perform'"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 2,
+                "message": "APNs timeout"
+              },
+              "parentSpanId": "0000000000000e01"
+            },
+            {
+              "traceId": "c000000000000000000000000000000e",
+              "spanId": "0000000000000e03",
+              "name": "UPDATE notifications",
+              "kind": 3,
+              "startTimeUnixNano": "1795937642755998457",
+              "endTimeUnixNano": "1795937642805998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "UPDATE notifications"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "UPDATE notifications SET status = ? WHERE id = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000e01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "inventory-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.1.5"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "inventory-2"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2015"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c000000000000000000000000000000f",
+              "spanId": "0000000000000f01",
+              "name": "GET /inventory/:sku",
+              "kind": 2,
+              "startTimeUnixNano": "1795937552835998457",
+              "endTimeUnixNano": "1795937552839998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/inventory/SKU-4821"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/inventory/:sku"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "e186e49f"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "inventory"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "show"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c000000000000000000000000000000f",
+              "spanId": "0000000000000f02",
+              "name": "cache.get",
+              "kind": 1,
+              "startTimeUnixNano": "1795937552836498457",
+              "endTimeUnixNano": "1795937552836898457",
+              "attributes": [
+                {
+                  "key": "cache.key",
+                  "value": {
+                    "stringValue": "inventory:SKU-4821"
+                  }
+                },
+                {
+                  "key": "cache.hit",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000f01"
+            },
+            {
+              "traceId": "c000000000000000000000000000000f",
+              "spanId": "0000000000000f03",
+              "name": "SELECT inventory",
+              "kind": 3,
+              "startTimeUnixNano": "1795937552836998457",
+              "endTimeUnixNano": "1795937552839198457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT inventory"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM inventory WHERE sku = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000000f01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "checkout-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.8.2"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "checkout-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2016"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000010",
+              "spanId": "0000000000001001",
+              "name": "GET /checkout/:id",
+              "kind": 2,
+              "startTimeUnixNano": "1795937467835998457",
+              "endTimeUnixNano": "1795937467900998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/checkout/8421"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/checkout/:id"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "f11821a8"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "checkouts"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "show"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000010",
+              "spanId": "0000000000001002",
+              "name": "auth.authorize",
+              "kind": 1,
+              "startTimeUnixNano": "1795937467836998457",
+              "endTimeUnixNano": "1795937467856998457",
+              "attributes": [
+                {
+                  "key": "auth.strategy",
+                  "value": {
+                    "stringValue": "bearer"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001001"
+            },
+            {
+              "traceId": "c0000000000000000000000000000010",
+              "spanId": "0000000000001003",
+              "name": "SELECT users",
+              "kind": 3,
+              "startTimeUnixNano": "1795937467838998457",
+              "endTimeUnixNano": "1795937467853998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT users"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM users WHERE id = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001002"
+            },
+            {
+              "traceId": "c0000000000000000000000000000010",
+              "spanId": "0000000000001004",
+              "name": "cache.get",
+              "kind": 1,
+              "startTimeUnixNano": "1795937467839998457",
+              "endTimeUnixNano": "1795937467840498457",
+              "attributes": [
+                {
+                  "key": "cache.key",
+                  "value": {
+                    "stringValue": "user:1042"
+                  }
+                },
+                {
+                  "key": "cache.hit",
+                  "value": {
+                    "boolValue": true
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001003"
+            },
+            {
+              "traceId": "c0000000000000000000000000000010",
+              "spanId": "0000000000001005",
+              "name": "SELECT carts",
+              "kind": 3,
+              "startTimeUnixNano": "1795937467860998457",
+              "endTimeUnixNano": "1795937467890998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT carts"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM carts WHERE customer_id = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001001"
+            },
+            {
+              "traceId": "c0000000000000000000000000000010",
+              "spanId": "0000000000001006",
+              "name": "tax.calculate",
+              "kind": 1,
+              "startTimeUnixNano": "1795937467891998457",
+              "endTimeUnixNano": "1795937467899998457",
+              "attributes": [
+                {
+                  "key": "tax.region",
+                  "value": {
+                    "stringValue": "US-CA"
+                  }
+                },
+                {
+                  "key": "tax.rate",
+                  "value": {
+                    "doubleValue": 0.0825
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001001"
+            },
+            {
+              "traceId": "c0000000000000000000000000000010",
+              "spanId": "0000000000001007",
+              "name": "render.template",
+              "kind": 1,
+              "startTimeUnixNano": "1795937467898998457",
+              "endTimeUnixNano": "1795937467899998457",
+              "attributes": [
+                {
+                  "key": "template.name",
+                  "value": {
+                    "stringValue": "checkouts/show"
+                  }
+                },
+                {
+                  "key": "template.cache_hit",
+                  "value": {
+                    "boolValue": false
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "auth-service"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "3.0.1"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "auth-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2017"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000011",
+              "spanId": "0000000000001101",
+              "name": "POST /auth/login",
+              "kind": 2,
+              "startTimeUnixNano": "1795937382835998457",
+              "endTimeUnixNano": "1795937382925998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/auth/login"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/auth/login"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "422"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "133f91a5"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "sessions"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "create"
+                  }
+                }
+              ],
+              "events": [
+                {
+                  "timeUnixNano": "1795937382915998457",
+                  "name": "auth.failed",
+                  "attributes": [
+                    {
+                      "key": "auth.reason",
+                      "value": {
+                        "stringValue": "invalid_credentials"
+                      }
+                    },
+                    {
+                      "key": "auth.strategy",
+                      "value": {
+                        "stringValue": "password"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "status": {
+                "code": 0
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000011",
+              "spanId": "0000000000001102",
+              "name": "SELECT users",
+              "kind": 3,
+              "startTimeUnixNano": "1795937382840998457",
+              "endTimeUnixNano": "1795937382910998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT users"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT id, email, password_digest FROM users WHERE email = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001101"
+            },
+            {
+              "traceId": "c0000000000000000000000000000011",
+              "spanId": "0000000000001103",
+              "name": "password.verify",
+              "kind": 1,
+              "startTimeUnixNano": "1795937382911998457",
+              "endTimeUnixNano": "1795937382924998457",
+              "attributes": [
+                {
+                  "key": "auth.strategy",
+                  "value": {
+                    "stringValue": "password"
+                  }
+                },
+                {
+                  "key": "auth.method",
+                  "value": {
+                    "stringValue": "bcrypt"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001101"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "catalog-api"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "2.1.0"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "catalog-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2018"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000012",
+              "spanId": "0000000000001201",
+              "name": "POST /catalog/products",
+              "kind": 2,
+              "startTimeUnixNano": "1795937292835998457",
+              "endTimeUnixNano": "1795937293135998457",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "url.path",
+                  "value": {
+                    "stringValue": "/catalog/products"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/catalog/products"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "201"
+                  }
+                },
+                {
+                  "key": "snails.request_id",
+                  "value": {
+                    "stringValue": "83d9634d"
+                  }
+                },
+                {
+                  "key": "snails.controller",
+                  "value": {
+                    "stringValue": "products"
+                  }
+                },
+                {
+                  "key": "snails.action",
+                  "value": {
+                    "stringValue": "create"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000012",
+              "spanId": "0000000000001202",
+              "name": "validate.product",
+              "kind": 1,
+              "startTimeUnixNano": "1795937292837998457",
+              "endTimeUnixNano": "1795937292840998457",
+              "attributes": [
+                {
+                  "key": "product.category",
+                  "value": {
+                    "stringValue": "audio"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001201"
+            },
+            {
+              "traceId": "c0000000000000000000000000000012",
+              "spanId": "0000000000001203",
+              "name": "INSERT products",
+              "kind": 3,
+              "startTimeUnixNano": "1795937292845998457",
+              "endTimeUnixNano": "1795937293095998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "INSERT products"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "INSERT INTO products (sku, name, price_cents) VALUES (?, ?, ?)"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001201"
+            },
+            {
+              "traceId": "c0000000000000000000000000000012",
+              "spanId": "0000000000001204",
+              "name": "ReindexCatalogJob publish",
+              "kind": 4,
+              "startTimeUnixNano": "1795937293105998457",
+              "endTimeUnixNano": "1795937293106998457",
+              "attributes": [
+                {
+                  "key": "messaging.system",
+                  "value": {
+                    "stringValue": "snails"
+                  }
+                },
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "default"
+                  }
+                },
+                {
+                  "key": "snails.job.name",
+                  "value": {
+                    "stringValue": "ReindexCatalogJob"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001201"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "billing-worker"
+            }
+          },
+          {
+            "key": "service.version",
+            "value": {
+              "stringValue": "1.4.0"
+            }
+          },
+          {
+            "key": "host.name",
+            "value": {
+              "stringValue": "billing-1"
+            }
+          },
+          {
+            "key": "deployment.environment.name",
+            "value": {
+              "stringValue": "production"
+            }
+          },
+          {
+            "key": "process.pid",
+            "value": {
+              "intValue": "2019"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "trail-demo-seed"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "ruby"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "trail-demo-seed",
+            "version": "1.0"
+          },
+          "spans": [
+            {
+              "traceId": "c0000000000000000000000000000013",
+              "spanId": "0000000000001301",
+              "name": "EmailReceiptJob process",
+              "kind": 5,
+              "startTimeUnixNano": "1795937207835998457",
+              "endTimeUnixNano": "1795937207839998457",
+              "attributes": [
+                {
+                  "key": "messaging.system",
+                  "value": {
+                    "stringValue": "snails"
+                  }
+                },
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "default"
+                  }
+                },
+                {
+                  "key": "snails.job.name",
+                  "value": {
+                    "stringValue": "EmailReceiptJob"
+                  }
+                },
+                {
+                  "key": "snails.job.id",
+                  "value": {
+                    "intValue": "96124"
+                  }
+                },
+                {
+                  "key": "snails.job.attempt",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "snails.queue.wait_ms",
+                  "value": {
+                    "intValue": "8"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "c0000000000000000000000000000013",
+              "spanId": "0000000000001302",
+              "name": "SELECT orders",
+              "kind": 3,
+              "startTimeUnixNano": "1795937207836498457",
+              "endTimeUnixNano": "1795937207838998457",
+              "attributes": [
+                {
+                  "key": "db.system.name",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.query.summary",
+                  "value": {
+                    "stringValue": "SELECT orders"
+                  }
+                },
+                {
+                  "key": "db.response.returned_rows",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "db.query.text",
+                  "value": {
+                    "stringValue": "SELECT * FROM orders WHERE id = ?"
+                  }
+                }
+              ],
+              "events": [],
+              "status": {
+                "code": 1
+              },
+              "parentSpanId": "0000000000001301"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

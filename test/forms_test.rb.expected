@@ -1,0 +1,9 @@
+ok rejects a collection where a span id belongs
+ok rejects numeric log identities
+ok log query form normalizes a whitespace cursor
+ok rejects a link id with the wrong shape
+ok rejects out-of-range log counts
+ok rejects a non-positive trace start
+ok query form defaults and rules
+ok storage forms read their declared attributes
+ok query form cross-field rule reads input type

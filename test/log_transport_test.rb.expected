@@ -1,0 +1,4 @@
+ok writes the batch id and sequence from the delivery batch
+ok upserts the same rows when the batch id is retried
+ok keeps two rows for different batch ids
+ok prunes old log rows for one account

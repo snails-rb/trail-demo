@@ -1,0 +1,5 @@
+ok writes the app's own request log and serves it
+ok requires a demo session
+ok drops the log reader, trace reader, and health-check requests
+ok rejects an invalid before cursor
+ok rejects an invalid limit

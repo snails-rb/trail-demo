@@ -1,0 +1,6 @@
+ok runs the demo traffic job and records its normal, slow, and failed work
+ok accepts a lowercase bearer scheme on demo work
+ok rejects a missing or wrong demo work token
+ok rejects every proxied demo work request
+ok serves the demo freshness on /up
+ok propagates the client trace to the loopback workload

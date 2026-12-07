@@ -1,0 +1,12 @@
+ok accepts a read-only query over the demo views
+ok rejects a missing or wrong internal SQL token
+ok rejects a proxied internal query with 404
+ok rejects a non-JSON content type
+ok rejects a body over the byte limit
+ok rejects an unknown request field
+ok rejects a write statement
+ok rejects a multi-statement query
+ok caps rows and reports truncation
+ok rejects a timeout below the allowed range
+ok rejects a non-integer limit
+ok rejects a missing sql

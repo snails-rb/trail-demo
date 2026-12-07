@@ -1,0 +1,67 @@
+#!/bin/bash
+# Post the 20-trace development/test fixture to a running local app. It stays
+# a plain ingest request; the app's own routes and database are not bypassed.
+# The live demo never runs this: it uses its own traces and the demo driver.
+# The fixture times move to the seed time so a local session keeps the curated
+# traces instead of letting them age out.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV_FILE="${ENV_FILE:-$ROOT/config/dev.env}"
+
+if [[ -f $ENV_FILE ]]; then
+  set -a
+  # shellcheck source=/dev/null
+  source "$ENV_FILE"
+  set +a
+fi
+
+if [[ -z ${TRAIL_INGEST_TOKEN:-} ]]; then
+  echo "bin/seed: TRAIL_INGEST_TOKEN is not set — copy config/dev.env.example or set ENV_FILE" >&2
+  exit 1
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "bin/seed: python3 is required to shift the fixture times" >&2
+  exit 1
+fi
+
+endpoint="http://127.0.0.1:${PORT:-3000}"
+fixture="$ROOT/test/fixtures/demo_traces.json"
+payload="$(mktemp)"
+trap 'rm -f "$payload"' EXIT
+
+python3 - "$fixture" >"$payload" <<'PY'
+import json
+import sys
+import time
+
+with open(sys.argv[1], encoding="utf-8") as fixture:
+    body = json.load(fixture)
+
+spans = []
+for resource in body["resourceSpans"]:
+    for scope in resource["scopeSpans"]:
+        spans.extend(scope["spans"])
+
+newest_start = max(int(span["startTimeUnixNano"]) for span in spans)
+# Keep the newest trace one minute in the past so the 1-hour and 24-hour
+# views both include the curated set.
+offset = time.time_ns() - newest_start - 60_000_000_000
+for span in spans:
+    span["startTimeUnixNano"] = str(int(span["startTimeUnixNano"]) + offset)
+    span["endTimeUnixNano"] = str(int(span["endTimeUnixNano"]) + offset)
+    for event in span.get("events") or []:
+        if event.get("timeUnixNano") is not None:
+            event["timeUnixNano"] = str(int(event["timeUnixNano"]) + offset)
+
+json.dump(body, sys.stdout, separators=(",", ":"))
+PY
+
+curl --fail-with-body -sS \
+  -X POST "$endpoint/v1/traces" \
+  -H "Authorization: Bearer $TRAIL_INGEST_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data-binary @"$payload"
+
+echo "Seeded the demo traces. Open the Trail UI to see them."

@@ -1,0 +1,34 @@
+# Build and run artifacts — generated, not source.
+/build/
+/test/build/
+/tmp/
+
+# Local state: the sqlite DB the gate and server boot with.
+/storage/
+
+# Local environment overrides — copy .env.example here; never commit real values.
+/.env
+/web/.env
+/web/.env.local
+
+# Local development settings — copied from config/dev.env.example, exported by bin/dev.
+/config/dev.env
+
+# Web dependencies and build/test output — generated, not source.
+/web/node_modules/
+/web/dist/
+/web/test-results/
+/web/playwright-report/
+
+# Public edge certificate — placed on the host, never committed.
+/deploy/origin/
+
+# Wrangler state from a Pages deploy.
+/.wrangler/
+
+# Vendored core — assembled by `bin/snails sync`.
+/snails-core/
+
+# Pinned spinel toolchain — materialized by sync next to pins.toml
+# (state, never source).
+/.spinel/
