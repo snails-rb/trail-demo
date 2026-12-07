@@ -8,7 +8,7 @@
 # come from the route table through `Snails::Main.routes_for`, so a path change
 # does not need a second list here.
 module InternalOperations
-  # Controller actions that belong to Trail's own collector or UI work.
+  # Controller actions that belong to Trail's collector or UI work.
   # The trace policy and the log sink both match this list; the keys are the
   # controller names the request span and log record carry.
   INTERNAL_CONTROLLER_ACTIONS = {
@@ -25,7 +25,7 @@ module InternalOperations
   # one of these tables is internal work, not demo trace data.
   TABLES = %w[snails_queue_jobs snails_queue_occurrences log_records].freeze
 
-  # Delivery and maintenance jobs. Their own job traces and log events would
+  # Delivery and maintenance jobs. Their job traces and log events would
   # run on Trail's schedule, not the demo's.
   JOBS = %w[
     Snails::TraceDeliveryJob Snails::LogDeliveryJob Snails::Queue::PruneJob

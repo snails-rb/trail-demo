@@ -1,4 +1,4 @@
-# Drop Trail's own requests, queue and log table spans, delivery and maintenance
+# Drop internal requests, queue-table and log-table spans, delivery and maintenance
 # jobs, and route misses before they reach the transport. The policy sees one
 # finished batch: `keep_span?` drops leaf spans, then `keep_trace?` drops the
 # rest of a trace together. A child delivered in an earlier batch cannot be
@@ -12,7 +12,7 @@ class TrailTracePolicy < Snails::Tracer::TracePolicy
     !internal_table_span?(span)
   end
 
-  # Drop Trail's own requests, internal jobs, and route misses together with their
+  # Drop Trail's internal requests, internal jobs, and route misses together with their
   # same-batch children. A rootless fragment is kept; it belongs to a trace
   # whose root arrived in another batch.
   def keep_trace?(trace)
@@ -33,7 +33,7 @@ class TrailTracePolicy < Snails::Tracer::TracePolicy
     )
   end
 
-  # A trace-delivery or maintenance job's own trace is internal; it does not
+  # A trace-delivery or maintenance job's trace is internal work; it does not
   # become demo trace data. The demo workload job (CountTraceSpansJob) keeps
   # its trace.
   def internal_job?(span)

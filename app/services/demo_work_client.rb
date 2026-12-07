@@ -1,5 +1,5 @@
-# The demo driver's HTTP client. It calls the app's own loopback workload
-# route so every cycle leaves real request logs, not only job events. The
+# The demo driver's HTTP client. It calls the loopback workload route so every
+# cycle leaves real request logs, not only job events. The
 # server request becomes a trace with method, path, status, and duration.
 #
 # The route is loopback-only and accepts the public demo operator token. The

@@ -14,7 +14,7 @@ module Ingest
 
     private
 
-    # The public proxy adds X-Forwarded-* headers. The app's own loopback
+    # The public proxy adds X-Forwarded-* headers. The app's loopback
     # sender and the development/test seed bypass it. When the deployment flag
     # is on, a proxied request is answered with an empty 404 before auth; this
     # keeps external OTLP ingest closed at the app even if a proxy rule is

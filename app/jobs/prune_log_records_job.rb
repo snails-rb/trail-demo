@@ -1,5 +1,5 @@
 # Log retention. The model owns the window; this job applies it daily so the
-# demo's own request and job logs do not grow without bound. The schedule
+# demo request and job logs do not grow without bound. The schedule
 # lives in config/environment.rb.
 class PruneLogRecordsJob < ActiveJob::Base
   def self.perform(_data)

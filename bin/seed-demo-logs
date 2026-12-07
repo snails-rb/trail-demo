@@ -4,7 +4,7 @@
 The rows keep the telemetry log schema and view names, so the private query
 agent can run the SQL it already writes. The seed replaces the demo account's
 rows; it never touches another database or the production telemetry service.
-The live demo does not run this: its log sink and demo driver write its own rows.
+The live demo does not run this; its log sink and demo driver produce the rows.
 """
 import argparse
 import hashlib

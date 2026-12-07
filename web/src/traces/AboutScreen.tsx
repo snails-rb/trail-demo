@@ -19,12 +19,12 @@ export function AboutScreen() {
       <div>
         <h1 className="text-page-title font-semibold text-ink">About Trail</h1>
         <p className="mt-2 text-body text-ink-muted">
-          Trail is a public demo for snails. It is not an APM. It shows a small
-          snails app asking a private query agent about its own request, job,
+          Trail is a public demo for snails, not an APM. It shows a small
+          snails app asking a private query agent about its request, job,
           and demo-driver logs, running the generated SQL on a read-only
           connection, and recording the trace of that work. Development and
-          browser tests use synthetic fixtures; the live demo uses its own
-          activity.
+          browser tests use synthetic fixtures; the live demo generates
+          its own logs and traces.
         </p>
       </div>
 
