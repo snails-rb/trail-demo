@@ -8,7 +8,6 @@ class TracesController < ApplicationController
   before_action :authenticate_session!
   before_action :reject_cross_origin_write!, only: :create
 
-  # GET /traces — the most recent root spans, one row per trace.
   # TraceSearchForm validates the query fields; TraceSearch turns the valid form
   # into the window and page boundary. The list returns one page plus the next
   # cursor and the service/operation choices.
@@ -38,7 +37,6 @@ class TracesController < ApplicationController
     })
   end
 
-  # GET /traces/:id — every span of one trace, ordered by start time.
   # The span tree is the UI's waterfall source. The root name decides whether
   # the trace belongs to internal work or the demo work.
   def show
@@ -56,10 +54,7 @@ class TracesController < ApplicationController
     end
   end
 
-  # POST /traces — start one trace workload. The app span wraps a parameterized
-  # span-count read and the job enqueue, so the trace shows the framework's
-  # request span, an app span, a database span with SQL text, and a job publish
-  # span. The response is 202 because the job continues after the request.
+  # The response is 202 because the job continues after the request.
   def create
     span_count = Snails.tracer.in_span(
       "trail.workload",

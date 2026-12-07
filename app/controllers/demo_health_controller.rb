@@ -2,7 +2,6 @@
 # framework controller answers status only; this app reports the newest stored
 # log and trace so an operator can tell a quiet demo from a stale one. The trace
 # start stays text in the response so the nanosecond value keeps every digit.
-# The route table points /up here.
 class DemoHealthController < Snails::HealthController
   def show
     latest_trace_start = TraceSpan.latest_start

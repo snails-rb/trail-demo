@@ -75,7 +75,6 @@ module Snails
       demo_driver == "1"
     end
 
-    # The demo client defaults to the app's own loopback address.
     def demo_work_url
       value = ENV.fetch("DEMO_WORK_URL", "")
       return value.delete_suffix("/") unless value.empty?

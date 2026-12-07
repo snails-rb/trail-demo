@@ -17,8 +17,6 @@ module MockAgent
       end
     end
 
-    # The mock uses the same operator token the BFF sends to the real agent.
-    # An unconfigured token closes the mock instead of opening it.
     def authenticate_mock_agent!
       reject_unauthorized unless bearer_token_matches?(Snails.app.query_agent_operator_token)
     end

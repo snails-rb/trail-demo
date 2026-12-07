@@ -10,8 +10,6 @@ class SessionsController < ApplicationController
   before_action :reject_cross_origin_write!, only: [ :create, :destroy ]
   before_action :require_json_request!, only: :create
 
-  # POST /v1/session — verify the public demo operator token and issue a JWT
-  # cookie for the default demo account.
   def create
     if !session_configured?
       reject_request("session is not configured", :service_unavailable)
@@ -45,7 +43,6 @@ class SessionsController < ApplicationController
     render(json: { authenticated: true, expires_at: expires_at }, status: :created)
   end
 
-  # GET /v1/session — whether the current cookie is signed and not expired.
   def show
     if !session_configured?
       reject_request("session is not configured", :service_unavailable)
@@ -59,8 +56,6 @@ class SessionsController < ApplicationController
     end
   end
 
-  # DELETE /v1/session — clear the browser cookie. The JWT stays valid until
-  # its expiry because the session has no server-side table.
   def destroy
     cookies.delete(SessionAuth.cookie_name, path: "/", secure: SessionAuth.secure_cookie?, httponly: true)
     head(:no_content)

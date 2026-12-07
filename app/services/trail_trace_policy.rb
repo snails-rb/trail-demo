@@ -8,7 +8,6 @@
 # InternalOperations owns the controller/action, job, and table identities, so
 # the policy, the log sink, and the trace API agree on what is internal.
 class TrailTracePolicy < Snails::Tracer::TracePolicy
-  # Drop database spans that belong to Trail's own queue or log tables.
   def keep_span?(span)
     !internal_table_span?(span)
   end

@@ -35,11 +35,6 @@ Snails.time_zone = "UTC"
 # batches. Without a level the mode decides: development writes debug,
 # every other mode writes info and above. There is no level env variable —
 # set the slots here.
-# Snails.logger.level            = :info
-# Snails.logger.output           = $stdout
-# Snails.logger.formatter        = MyFormatter.new
-# Snails.logger.record_formatter = MyRecordFormatter.new
-# Snails.logger.progname         = "myapp"
 #
 # Remote delivery stays off until a transport is set; the core ships an
 # OTLP/HTTP one. Its endpoint is the receiver's base address — the transport
@@ -126,7 +121,6 @@ end
 # without sending. A delivery with nothing registered raises.
 # In test mode the harness captures deliveries into tmp/mail-capture.jsonl
 # instead of sending.
-# ActionMailer::Base.delivery_method = MyProvider
 ActionMailer::Base.delivery_method = ActionMailer::DeliveryLog if Snails.env.test?
 
 # The framework does not call the settings check; this app runs it once here,

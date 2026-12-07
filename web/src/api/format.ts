@@ -100,7 +100,6 @@ export function formatAttributeValue(value: ScalarValue): string {
   return String(value);
 }
 
-// A trace at or over one second is slow enough to call out in the list.
 export function isSlowTrace(durationNano: number | null | undefined): boolean {
   return durationNano !== null && durationNano !== undefined && durationNano >= 1_000_000_000;
 }
