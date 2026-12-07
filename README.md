@@ -64,7 +64,7 @@ export PATH="$HOME/.local/bin:$PATH"
 One-time setup copies the local development settings, applies migrations, and installs the UI dependencies:
 
 ```sh
-cp config/dev.env.example config/dev.env
+cp .env.development.example .env.development
 snails migrate apply
 npm --prefix web ci
 ```
@@ -81,7 +81,7 @@ bin/dev
 cd web && npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. The default route is `/logs`; the trace list is at `/traces`, and a trace opens at `/traces/<trace-id>`. `/chat` redirects to `/logs` for old links. `bin/dev` serves `http://127.0.0.1:3000` and loads `config/dev.env`, so the app sends its own request, database, and job traces to itself. The UI calls the API at `http://127.0.0.1:3000` directly; the API's default CORS policy allows the development origin. The UI starts a demo session automatically with the public token from `config/dev.env`; there is no login page.
+Open `http://127.0.0.1:5173`. The default route is `/logs`; the trace list is at `/traces`, and a trace opens at `/traces/<trace-id>`. `/chat` redirects to `/logs` for old links. `bin/dev` serves `http://127.0.0.1:3000` and loads `.env.development`, so the app sends its own request, database, and job traces to itself. The UI calls the API at `http://127.0.0.1:3000` directly; the API's default CORS policy allows the development origin. The UI starts a demo session automatically with the public token from `.env.development`; there is no login page.
 
 Development uses the in-app mock agent (`MOCK_AGENT=1`), so the agent chat runs without the private agent service. For development/test, seed the synthetic demo logs once:
 
@@ -151,7 +151,7 @@ It runs Vitest over the chat and trace parsers, formatters, search parameters, a
 | `DEMO_DRIVER` | `1` | Run the demo driver's 30-second workload; test modes and the browser tests set `0` |
 | `PORT` | `3000` | HTTP port |
 
-`bin/dev` loads `config/dev.env` into the development server; that file is local state, copied from [config/dev.env.example](config/dev.env.example) and never committed. [.env.example](.env.example) is the same set for Docker Compose; the framework itself does not load `.env` files, and containers do not receive `config/dev.env`.
+`bin/dev` loads `.env.development` into the development server; that file is local state, copied from [.env.development.example](.env.development.example) and never committed. [.env.example](.env.example) is the same set for Docker Compose; the framework itself does not load `.env` files, and containers do not receive `.env.development`.
 
 The UI build takes `VITE_API_BASE_URL` and `VITE_DEMO_OPERATOR_TOKEN`; the token must match `TRAIL_OPERATOR_TOKEN`. The ingest token, the internal SQL token, the query agent token, and `SECRET_KEY_BASE` never go into the UI bundle.
 

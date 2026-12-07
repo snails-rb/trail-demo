@@ -7,7 +7,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-ENV_FILE="${ENV_FILE:-$ROOT/config/dev.env}"
+ENV_FILE="${ENV_FILE:-$ROOT/.env.development}"
 
 if [[ -f $ENV_FILE ]]; then
   set -a
@@ -17,7 +17,7 @@ if [[ -f $ENV_FILE ]]; then
 fi
 
 if [[ -z ${TRAIL_INGEST_TOKEN:-} ]]; then
-  echo "bin/seed: TRAIL_INGEST_TOKEN is not set — copy config/dev.env.example or set ENV_FILE" >&2
+  echo "bin/seed: TRAIL_INGEST_TOKEN is not set — copy .env.development.example or set ENV_FILE" >&2
   exit 1
 fi
 

@@ -20,4 +20,4 @@ deploy
 compose*.yml
 .env
 .env.*
-config/dev.env
+.env.development
