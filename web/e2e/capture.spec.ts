@@ -9,8 +9,8 @@ import path from "node:path";
 const capturesDir = path.join(path.dirname(new URL(import.meta.url).pathname), "captures");
 
 test.use({
-  viewport: { width: 1440, height: 900 },
-  video: { mode: "on", size: { width: 1440, height: 900 } },
+  viewport: { width: 1920, height: 1200 },
+  video: { mode: "on", size: { width: 1920, height: 1200 } },
 });
 
 test("capture demo assets", async ({ page }) => {
@@ -42,13 +42,6 @@ test("capture demo assets", async ({ page }) => {
   ).toBeVisible();
   await page.screenshot({ path: path.join(capturesDir, "trace-detail-desktop.png") });
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/logs");
-  await expect(page.getByTestId("log-workspace")).toBeVisible();
-  await expect(page.getByTestId("log-stream").getByTestId("log-line").first()).toBeVisible();
-  await page.waitForTimeout(1_500);
-  await page.screenshot({ path: path.join(capturesDir, "logs-mobile.png") });
-
   const video = page.video();
   await page.close();
   if (video) {
@@ -56,4 +49,21 @@ test("capture demo assets", async ({ page }) => {
     fs.copyFileSync(videoPath, path.join(capturesDir, "demo-flow.webm"));
     console.log(`CAPTURE_VIDEO=${videoPath}`);
   }
+});
+
+test("capture mobile asset", async ({ browser }) => {
+  test.skip(!process.env.CAPTURE_DEMO, "manual capture; run with CAPTURE_DEMO=1");
+  fs.mkdirSync(capturesDir, { recursive: true });
+
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+  });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:5173/logs");
+  await expect(page.getByTestId("log-workspace")).toBeVisible();
+  await expect(page.getByTestId("log-stream").getByTestId("log-line").first()).toBeVisible();
+  await page.waitForTimeout(1_500);
+  await page.screenshot({ path: path.join(capturesDir, "logs-mobile.png") });
+  await context.close();
 });
