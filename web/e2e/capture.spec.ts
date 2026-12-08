@@ -3,11 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 
 // Manual asset capture for the public demo pages: run with
-// `npx playwright test e2e/capture.spec.ts` from web/. The servers and
-// seeds come from the shared Playwright config; this spec only drives
-// the flow and writes screenshots plus the recorded video to
-// e2e/captures/. The flow mirrors the chat test: suggested question,
-// answered SQL, then the answer trace.
+// `CAPTURE_DEMO=1 npx playwright test e2e/capture.spec.ts` from web/.
+// It is skipped in the normal suite because asking a question writes a
+// chat trace into the shared test server, which other cases count.
 const capturesDir = path.join(path.dirname(new URL(import.meta.url).pathname), "captures");
 
 test.use({
@@ -16,6 +14,7 @@ test.use({
 });
 
 test("capture demo assets", async ({ page }) => {
+  test.skip(!process.env.CAPTURE_DEMO, "manual capture; run with CAPTURE_DEMO=1");
   test.setTimeout(180_000);
   fs.mkdirSync(capturesDir, { recursive: true });
 
