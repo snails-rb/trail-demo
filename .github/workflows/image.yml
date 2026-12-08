@@ -46,38 +46,31 @@ jobs:
             build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev \
             libjemalloc-dev sqlite3 tzdata curl tar
 
-      # The build runs through the installed CLI named by pins.toml, the
-      # same distribution the test gate uses (see ci.yml).
-      - name: Install the pinned snails CLI
+      # The build rides the core on an edge pin (SNALS_SOURCE="checkout"),
+      # the same checkout the test gate uses (see ci.yml).
+      - name: Read the core pin
         run: |
           pin="$(python3 -c 'import tomllib; print(tomllib.load(open("pins.toml", "rb"))["SNALS_REV"])')"
           echo "SNALS_PIN=$pin" >> "$GITHUB_ENV"
-          installer="$RUNNER_TEMP/install-snails.sh"
-          curl -fsSL https://raw.githubusercontent.com/snails-rb/snails/main/install.sh -o "$installer"
-          if [[ $pin =~ ^[0-9a-f]{40}$ ]]; then
-            bash "$installer" --rev "$pin"
-          else
-            bash "$installer" --version "$pin"
-          fi
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-        env:
-          SNAILS_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Verify the installed CLI is the pin
+      - name: Check out the pinned snails core
+        uses: actions/checkout@v7
+        with:
+          repository: snails-rb/snails
+          ref: ${{ env.SNALS_PIN }}
+          path: .snails-core
+          persist-credentials: false
+
+      - name: Verify the core checkout is the pin
         run: |
-          version="$(snails version)"
+          echo "SNAILS_DIR=$GITHUB_WORKSPACE/.snails-core" >> "$GITHUB_ENV"
+          echo "$GITHUB_WORKSPACE/.snails-core/bin" >> "$GITHUB_PATH"
+          version="$("$GITHUB_WORKSPACE/.snails-core/bin/snails" version)"
           echo "$version"
-          if [[ $SNALS_PIN =~ ^[0-9a-f]{40}$ ]]; then
-            [[ $version == *"${SNALS_PIN:0:7}"* ]] || {
-              echo "installed CLI does not report $SNALS_PIN: $version" >&2
-              exit 1
-            }
-          else
-            [[ $version == *"$SNALS_PIN"* ]] || {
-              echo "installed CLI is not $SNALS_PIN: $version" >&2
-              exit 1
-            }
-          fi
+          [[ $version == *"${SNALS_PIN:0:7}"* ]] || {
+            echo "core checkout does not report $SNALS_PIN: $version" >&2
+            exit 1
+          }
 
       - name: Build the app image
         run: bin/build-image --tag "${{ github.sha }}"

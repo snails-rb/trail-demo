@@ -66,8 +66,9 @@ jobs:
             build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev \
             libjemalloc-dev sqlite3 tzdata curl tar
 
-      # The e2e job builds the app through the installed CLI, so the pin must
-      # be readable before the CLI exists. Read pins.toml directly.
+      # The e2e job builds the app through the pinned core checkout
+      # (SNALS_SOURCE="checkout"), so the pin must be readable before the
+      # checkout exists. Read pins.toml directly.
       - name: Load tool pins
         run: |
           python3 - <<'PY' >> "$GITHUB_ENV"
@@ -78,34 +79,24 @@ jobs:
                   print(f"{key}={value}")
           PY
 
-      - name: Install the pinned snails CLI
-        run: |
-          installer="$RUNNER_TEMP/install-snails.sh"
-          curl -fsSL https://raw.githubusercontent.com/snails-rb/snails/main/install.sh -o "$installer"
-          if [[ $SNALS_REV =~ ^[0-9a-f]{40}$ ]]; then
-            bash "$installer" --rev "$SNALS_REV"
-          else
-            bash "$installer" --version "$SNALS_REV"
-          fi
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-        env:
-          SNAILS_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check out the pinned snails core
+        uses: actions/checkout@v7
+        with:
+          repository: snails-rb/snails
+          ref: ${{ env.SNALS_REV }}
+          path: .snails-core
+          persist-credentials: false
 
-      - name: Verify the installed CLI is the pin
+      - name: Verify the core checkout is the pin
         run: |
-          version="$(snails version)"
+          echo "SNAILS_DIR=$GITHUB_WORKSPACE/.snails-core" >> "$GITHUB_ENV"
+          echo "$GITHUB_WORKSPACE/.snails-core/bin" >> "$GITHUB_PATH"
+          version="$("$GITHUB_WORKSPACE/.snails-core/bin/snails" version)"
           echo "$version"
-          if [[ $SNALS_REV =~ ^[0-9a-f]{40}$ ]]; then
-            [[ $version == *"${SNALS_REV:0:7}"* ]] || {
-              echo "installed CLI does not report $SNALS_REV: $version" >&2
-              exit 1
-            }
-          else
-            [[ $version == *"$SNALS_REV"* ]] || {
-              echo "installed CLI is not $SNALS_REV: $version" >&2
-              exit 1
-            }
-          fi
+          [[ $version == *"${SNALS_REV:0:7}"* ]] || {
+            echo "core checkout does not report $SNALS_REV: $version" >&2
+            exit 1
+          }
 
       - name: Set up Node
         uses: actions/setup-node@v4
