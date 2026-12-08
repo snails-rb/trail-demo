@@ -1,0 +1,106 @@
+name: Image
+
+# Publish the app image to GHCR on every main push that changes the app.
+# The tag is the full commit sha; the digest is printed to the run summary
+# so a host deploy can pin ghcr.io/snails-rb/trail-demo@sha256:... instead
+# of building and loading an image by hand.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Dockerfile"
+      - "app/**"
+      - "bin/**"
+      - "config/**"
+      - "db/**"
+      - "gen/**"
+      - "main.rb"
+      - "pins.toml"
+      - "spin.toml"
+      - ".github/workflows/image.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    name: publish app image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev \
+            libjemalloc-dev sqlite3 tzdata curl tar
+
+      # The build runs through the installed CLI named by pins.toml, the
+      # same distribution the test gate uses (see ci.yml).
+      - name: Install the pinned snails CLI
+        run: |
+          pin="$(python3 -c 'import tomllib; print(tomllib.load(open("pins.toml", "rb"))["SNALS_REV"])')"
+          echo "SNALS_PIN=$pin" >> "$GITHUB_ENV"
+          installer="$RUNNER_TEMP/install-snails.sh"
+          curl -fsSL https://raw.githubusercontent.com/snails-rb/snails/main/install.sh -o "$installer"
+          if [[ $pin =~ ^[0-9a-f]{40}$ ]]; then
+            bash "$installer" --rev "$pin"
+          else
+            bash "$installer" --version "$pin"
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        env:
+          SNAILS_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify the installed CLI is the pin
+        run: |
+          version="$(snails version)"
+          echo "$version"
+          if [[ $SNALS_PIN =~ ^[0-9a-f]{40}$ ]]; then
+            [[ $version == *"${SNALS_PIN:0:7}"* ]] || {
+              echo "installed CLI does not report $SNALS_PIN: $version" >&2
+              exit 1
+            }
+          else
+            [[ $version == *"$SNALS_PIN"* ]] || {
+              echo "installed CLI is not $SNALS_PIN: $version" >&2
+              exit 1
+            }
+          fi
+
+      - name: Build the app image
+        run: bin/build-image --tag "${{ github.sha }}"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push the app image
+        id: push
+        run: |
+          image="ghcr.io/snails-rb/trail-demo:${{ github.sha }}"
+          docker tag "trail-demo:${{ github.sha }}" "$image"
+          docker push "$image"
+          digest="$(docker buildx imagetools inspect "$image" --format '{{.Manifest.Digest}}')"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          {
+            echo "### App image"
+            echo ""
+            echo "- image: \`$image\`"
+            echo "- digest: \`$digest\`"
+            echo "- pin: \`$image@sha256:${digest#sha256:}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
