@@ -208,7 +208,7 @@ test("reads the trace list on a narrow screen", async ({ page }) => {
 test("explains the framework boundary and source", async ({ page }) => {
   await page.goto("/about");
   await expect(page.getByRole("heading", { name: "About Trail" })).toBeVisible();
-  await expect(page.getByText(/not an APM/)).toBeVisible();
+  await expect(page.getByText(/public demo for snails, not an APM/)).toBeVisible();
   await expect(
     page.getByRole("link", { name: "snails-rb/trail-demo" }),
   ).toHaveAttribute("href", "https://github.com/snails-rb/trail-demo");
