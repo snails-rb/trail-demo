@@ -16,6 +16,12 @@ export MOCK_AGENT=1
 export QUERY_AGENT_OPERATOR_TOKEN="web-e2e-agent-token"
 export TRAIL_OTLP_ENDPOINT="http://127.0.0.1:3000"
 export DEMO_DRIVER=0
+# The browser cases share one loopback address; keep the chat limits out
+# of their way. The abuse limits themselves are covered by bin/test.
+export TRAIL_CHAT_MESSAGE_IP_LIMIT=1000
+export TRAIL_CHAT_CREATE_IP_LIMIT=1000
+export TRAIL_CHAT_GLOBAL_PER_HOUR=10000
+export TRAIL_CHAT_GLOBAL_PER_DAY=100000
 
 rm -f "$DATABASE_PATH"
 snails migrate apply --app "$ROOT" --database "$DATABASE_PATH"

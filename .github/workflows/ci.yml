@@ -44,42 +44,33 @@ jobs:
             build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev \
             libjemalloc-dev sqlite3 tzdata curl tar
 
-      # The tests run the installed distribution named by the pin, never a
-      # source checkout (SNAILS_DIR). The pin may be a release version or a
-      # full edge rev, and install.sh takes --version for the former and
-      # --rev for the latter. Download first so a failed fetch fails this
-      # step instead of feeding an empty pipe to bash.
-      - name: Install the pinned snails CLI
+      # The app rides the core on an edge pin (SNALS_SOURCE="checkout"):
+      # check out the pinned rev and point the runners at it. The harness
+      # checks the declared source, so a mismatched checkout fails here
+      # instead of verifying the wrong engine.
+      - name: Read the core pin
         run: |
           pin="$(python3 -c 'import tomllib; print(tomllib.load(open("pins.toml", "rb"))["SNALS_REV"])')"
           echo "SNALS_PIN=$pin" >> "$GITHUB_ENV"
-          installer="$RUNNER_TEMP/install-snails.sh"
-          curl -fsSL https://raw.githubusercontent.com/snails-rb/snails/main/install.sh -o "$installer"
-          if [[ $pin =~ ^[0-9a-f]{40}$ ]]; then
-            bash "$installer" --rev "$pin"
-          else
-            bash "$installer" --version "$pin"
-          fi
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      # The tests run the installed CLI, so a dist that does not match the
-      # pin would verify the wrong engine. A version pin prints its version;
-      # an edge pin prints the short rev.
-      - name: Verify the installed CLI is the pin
+      - name: Check out the pinned snails core
+        uses: actions/checkout@v7
+        with:
+          repository: snails-rb/snails
+          ref: ${{ env.SNALS_PIN }}
+          path: .snails-core
+          persist-credentials: false
+
+      - name: Verify the core checkout is the pin
         run: |
-          version="$(snails version)"
+          echo "SNAILS_DIR=$GITHUB_WORKSPACE/.snails-core" >> "$GITHUB_ENV"
+          echo "$GITHUB_WORKSPACE/.snails-core/bin" >> "$GITHUB_PATH"
+          version="$("$GITHUB_WORKSPACE/.snails-core/bin/snails" version)"
           echo "$version"
-          if [[ $SNALS_PIN =~ ^[0-9a-f]{40}$ ]]; then
-            [[ $version == *"${SNALS_PIN:0:7}"* ]] || {
-              echo "installed CLI does not report $SNALS_PIN: $version" >&2
-              exit 1
-            }
-          else
-            [[ $version == *"$SNALS_PIN"* ]] || {
-              echo "installed CLI is not $SNALS_PIN: $version" >&2
-              exit 1
-            }
-          fi
+          [[ $version == *"${SNALS_PIN:0:7}"* ]] || {
+            echo "core checkout does not report $SNALS_PIN: $version" >&2
+            exit 1
+          }
 
       # The test database is built from db/schema.sql; prove the dump still
       # matches the migration files before the build and the suite run.

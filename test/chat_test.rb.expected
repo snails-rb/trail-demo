@@ -6,3 +6,5 @@ ok rejects an invalid conversation id
 ok rejects a non-JSON message body
 ok rejects a missing or non-scalar message
 ok rejects a disallowed origin
+ok stops repeated message sends at the per-IP limit
+ok stops repeated conversation creation at the per-IP limit

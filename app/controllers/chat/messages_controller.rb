@@ -10,6 +10,7 @@ module Chat
 
     before_action :reject_cross_origin_write!
     before_action :require_json_request!
+    before_action :enforce_message_rate_limit!
 
     def create
       proxy_to_agent(

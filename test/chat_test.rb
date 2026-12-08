@@ -179,5 +179,42 @@ if Snails::Harness.file_selected?
       assert_response(:forbidden)
     end
 
+    # Repeated message sends from one address stop at the per-IP limit:
+    # the sends under the limit are accepted, the next one is 429 with the
+    # standard error body, and it never reaches the agent. The case sends
+    # its own X-Forwarded-For address so its bucket stays independent of
+    # the other cases, which share the loopback peer.
+    test "stops repeated message sends at the per-IP limit" do
+      headers = session_headers("X-Forwarded-For" => "198.51.100.10")
+      post("/v1/chat/conversations", headers: headers)
+      assert_response(:created)
+      id = @response.parsed_body["id"]
+
+      10.times do
+        post("/v1/chat/conversations/#{id}/messages", params: { message: "hi" },
+          headers: headers, as: :json)
+        assert_response(:accepted)
+      end
+
+      post("/v1/chat/conversations/#{id}/messages", params: { message: "hi" },
+        headers: headers, as: :json)
+      assert_response(:too_many_requests)
+      assert_equal("too many requests", @response.parsed_body["error"])
+    end
+
+    # Conversation creation has its own per-IP bucket: creations under the
+    # limit are accepted, the next one is 429 with the same error body.
+    test "stops repeated conversation creation at the per-IP limit" do
+      headers = session_headers("X-Forwarded-For" => "198.51.100.11")
+      10.times do
+        post("/v1/chat/conversations", headers: headers)
+        assert_response(:created)
+      end
+
+      post("/v1/chat/conversations", headers: headers)
+      assert_response(:too_many_requests)
+      assert_equal("too many requests", @response.parsed_body["error"])
+    end
+
   end
 end
