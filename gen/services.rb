@@ -1,6 +1,7 @@
 # Loads every service under app/services/ — plain classes for domain operations.
 # >>> snails generate
 # scan: services/**/*
+require_relative "../app/services/chat_rate_limiter"
 require_relative "../app/services/demo_work_client"
 require_relative "../app/services/internal_log_filter"
 require_relative "../app/services/internal_operations"

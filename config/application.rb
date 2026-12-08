@@ -54,6 +54,25 @@ module Snails
       positive_integer("QUERY_AGENT_READ_TIMEOUT_S", 5)
     end
 
+    # Chat abuse limits: fixed windows over ChatRateLimiter's counters.
+    # The per-IP limits count attempts per minute; the global limits count
+    # messages per hour and per day across all visitors.
+    def chat_message_ip_limit
+      positive_integer("TRAIL_CHAT_MESSAGE_IP_LIMIT", 10)
+    end
+
+    def chat_create_ip_limit
+      positive_integer("TRAIL_CHAT_CREATE_IP_LIMIT", 10)
+    end
+
+    def chat_global_per_hour
+      positive_integer("TRAIL_CHAT_GLOBAL_PER_HOUR", 60)
+    end
+
+    def chat_global_per_day
+      positive_integer("TRAIL_CHAT_GLOBAL_PER_DAY", 1_000)
+    end
+
     # The in-app mock is on by default in development and test; production
     # never enables it.
     def mock_agent?
