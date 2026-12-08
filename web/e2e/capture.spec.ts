@@ -90,6 +90,32 @@ test("capture desktop stills", async ({ browser }) => {
   await context.close();
 });
 
+test("capture light still", async ({ browser }) => {
+  test.skip(!process.env.CAPTURE_DEMO, "manual capture; run with CAPTURE_DEMO=1");
+  test.setTimeout(180_000);
+  fs.mkdirSync(capturesDir, { recursive: true });
+
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 2,
+  });
+  await context.addInitScript(() => localStorage.setItem("trail-theme", "light"));
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:5173/");
+  await expect(page.getByTestId("log-workspace")).toBeVisible();
+  await expect(page.getByTestId("log-stream").getByTestId("log-line").first()).toBeVisible();
+  await page.waitForTimeout(2_000);
+
+  await page.getByTestId("suggested-question").first().click();
+  await expect(page.getByTestId("chat-answer")).toContainText("last 10 minutes");
+  await expect(page.getByTestId("chat-sql")).toContainText("SELECT");
+  await expect(page.getByTestId("chat-trace-card")).toBeVisible();
+  await expect(page.getByTestId("chat-trace-link")).toBeVisible();
+  await page.screenshot({ path: path.join(capturesDir, "logs-answered-light.png") });
+
+  await context.close();
+});
+
 test("capture mobile asset", async ({ browser }) => {
   test.skip(!process.env.CAPTURE_DEMO, "manual capture; run with CAPTURE_DEMO=1");
   fs.mkdirSync(capturesDir, { recursive: true });
