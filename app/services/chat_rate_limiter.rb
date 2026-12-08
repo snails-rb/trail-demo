@@ -23,7 +23,7 @@ class ChatRateLimiter
   def self.exceeded?(kind, remote_ip)
     ip = remote_ip.to_s
     ip = "unknown" if ip.empty?
-    return true if ActionController::RateLimiter.exceeded?("chat/#{kind}/ip/#{ip}", 60, ip_limit_for(kind))
+    return true if Snails.cache.increment("chat/#{kind}/ip/#{ip}", expires_in: 60) > ip_limit_for(kind)
     return true if kind == :message && global_exceeded?
 
     false
@@ -42,9 +42,9 @@ class ChatRateLimiter
   #
   # @return [Boolean] true when either global window is over its cap
   def self.global_exceeded?
-    return true if ActionController::RateLimiter.exceeded?("chat/global/hour", 3_600, Snails.app.chat_global_per_hour)
+    return true if Snails.cache.increment("chat/global/hour", expires_in: 3_600) > Snails.app.chat_global_per_hour
 
-    ActionController::RateLimiter.exceeded?("chat/global/day", 86_400, Snails.app.chat_global_per_day)
+    Snails.cache.increment("chat/global/day", expires_in: 86_400) > Snails.app.chat_global_per_day
   end
 
   private_class_method :ip_limit_for, :global_exceeded?
