@@ -46,8 +46,8 @@ jobs:
             build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev \
             libjemalloc-dev sqlite3 tzdata curl tar
 
-      # The build rides the core on an edge pin (SNALS_SOURCE="checkout"),
-      # the same checkout the test gate uses (see ci.yml).
+      # The build pins the core to the same edge rev (SNALS_SOURCE="git"),
+      # checked out the same way as the test gate (see ci.yml).
       - name: Read the core pin
         run: |
           pin="$(python3 -c 'import tomllib; print(tomllib.load(open("pins.toml", "rb"))["SNALS_REV"])')"
