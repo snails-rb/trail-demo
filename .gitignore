@@ -11,6 +11,9 @@
 /web/.env
 /web/.env.local
 
+# Local mise config — selects the linked edge CLI on this machine; never commit it.
+/mise.local.toml
+
 # Local development settings — copied from .env.development.example, exported by bin/dev.
 /.env.development
 
