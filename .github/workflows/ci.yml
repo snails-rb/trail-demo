@@ -44,10 +44,10 @@ jobs:
             build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev \
             libjemalloc-dev sqlite3 tzdata curl tar
 
-      # The app rides the core on an edge pin (SNALS_SOURCE="checkout"):
+      # The app pins the core to an edge rev (SNALS_SOURCE="git"):
       # check out the pinned rev and point the runners at it. The harness
-      # checks the declared source, so a mismatched checkout fails here
-      # instead of verifying the wrong engine.
+      # resolves the declared git source from this checkout, so a
+      # mismatched checkout fails here instead of verifying the wrong engine.
       - name: Read the core pin
         run: |
           pin="$(python3 -c 'import tomllib; print(tomllib.load(open("pins.toml", "rb"))["SNALS_REV"])')"

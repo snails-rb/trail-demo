@@ -67,7 +67,7 @@ jobs:
             libjemalloc-dev sqlite3 tzdata curl tar
 
       # The e2e job builds the app through the pinned core checkout
-      # (SNALS_SOURCE="checkout"), so the pin must be readable before the
+      # (SNALS_SOURCE="git"), so the pin must be readable before the
       # checkout exists. Read pins.toml directly.
       - name: Load tool pins
         run: |
