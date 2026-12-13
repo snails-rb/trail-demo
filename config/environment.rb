@@ -90,6 +90,20 @@ Snails.cors = Snails::Cors::Policy.new(
   max_age: 600
 )
 
+# Chat abuse limits — declarations live in config/initializers/rate_limit.rb.
+require_relative "./initializers/rate_limit"
+
+# Chat abuse responses — keep the BFF's JSON error shape (see
+# ApplicationController#reject_request) and add Retry-After on throttles.
+ActionDispatch::RateLimit.throttled_responder = ->(req, retry_after) {
+  body = ActionController::JsonRender.encode({ "error" => "too many requests" })
+  headers = {
+    "Content-Type" => "application/json; charset=utf-8",
+    "Retry-After" => retry_after.to_s
+  }
+  [ 429, headers, body ]
+}
+
 # Chat agent — `Snails.app.mock_agent?` is the mode rule. Development and
 # test use the in-app mock; production points the BFF at the private agent.
 
