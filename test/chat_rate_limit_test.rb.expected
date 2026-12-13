@@ -1,0 +1,2 @@
+ok message sends are throttled per client address
+ok conversation creation is throttled separately from messages
