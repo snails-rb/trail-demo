@@ -7,8 +7,8 @@ if Snails::Harness.file_selected?
   class InternalOperationsTest < Snails::Harness::IntegrationTest
     # Trace spans and request logs carry the same controller/action identity.
     test "matches internal controller actions" do
-      assert_equal(true, InternalOperations.internal_request?("DemoHealthController", "show"))
-      assert_equal(true, InternalOperations.internal_request?("DemoHealthController", :show))
+      assert_equal(true, InternalOperations.internal_request?("Snails::HealthController", "show"))
+      assert_equal(true, InternalOperations.internal_request?("Snails::HealthController", :show))
       assert_equal(true, InternalOperations.internal_request?("TracesController", "index"))
       assert_equal(false, InternalOperations.internal_request?("TracesController", "create"))
       assert_equal(true, InternalOperations.internal_request?("SessionsController", "destroy"))

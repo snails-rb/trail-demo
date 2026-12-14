@@ -12,7 +12,6 @@ if Snails::Harness.file_selected?
       assert_response(:ok)
       body = @response.parsed_body
       assert_equal("ok", body["status"])
-      assert_equal(true, body["demo"].is_a?(Hash))
     end
 
     # The app is API-only: an unknown path answers the app's own JSON error,

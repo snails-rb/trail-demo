@@ -41,13 +41,6 @@ class LogRecord < Sqlx::Base
       )
     end
 
-    # The newest log row's timestamp for the health endpoint's freshness
-    # field. nil when the table has no rows.
-    def latest_ts
-      row = row_by_sql("SELECT MAX(ts) AS latest FROM log_records")
-      row.nil? ? nil : row["latest"]
-    end
-
     # The newest log records for the log panel. The log_tail view already orders
     # by ts; a cursor is the last record's ts from the previous page.
     def tail(limit:, before: nil)
