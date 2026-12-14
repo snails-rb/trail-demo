@@ -1,6 +1,6 @@
 # The demo driver's normal cycle. It calls the loopback workload route so
-# the log stream carries real request lines, reads the app's tables, and
-# enqueues the demo jobs. The slow and failed jobs are real queue work; their
+# the log stream carries real request lines, and enqueues the demo jobs.
+# The slow and failed jobs are real queue work; their
 # logs and traces carry the slow and error shapes the demo needs. The driver
 # runs on its own schedule and is also triggered by POST /demo/traffic.
 class DemoTrafficJob < ActiveJob::Base
@@ -10,9 +10,6 @@ class DemoTrafficJob < ActiveJob::Base
     slow = DemoWorkClient.get("slow")
     error = DemoWorkClient.get("error")
 
-    log_count = LogRecord.count
-    span_count = TraceSpan.count
-
     ActiveJob.enqueue(CountTraceSpansJob)
     ActiveJob.enqueue(DemoSlowJob)
     ActiveJob.enqueue(DemoFailureJob)
@@ -21,8 +18,6 @@ class DemoTrafficJob < ActiveJob::Base
       "demo traffic",
       event: "demo.traffic",
       fields: {
-        "demo.log_rows" => log_count,
-        "demo.span_count" => span_count,
         "demo.work.normal_status" => normal.status,
         "demo.work.normal_error" => normal.error,
         "demo.work.slow_status" => slow.status,
