@@ -29,7 +29,8 @@ class DemoWorkController < ApplicationController
   private
 
   def render_normal
-    render(json: { mode: "normal", spans: TraceSpan.count })
+    spans = TraceSpan.count_stored_since(2.minutes.ago)
+    render(json: { mode: "normal", spans: spans })
   end
 
   # The demo operator token is public, but this route stays loopback-only.
