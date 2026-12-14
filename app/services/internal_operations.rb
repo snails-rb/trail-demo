@@ -12,7 +12,7 @@ module InternalOperations
   # The trace policy and the log sink both match this list; the keys are the
   # controller names the request span and log record carry.
   INTERNAL_CONTROLLER_ACTIONS = {
-    "DemoHealthController" => %w[show].freeze,
+    "Snails::HealthController" => %w[show].freeze,
     "Ingest::TracesController" => %w[create].freeze,
     "SessionsController" => %w[show create destroy].freeze,
     "TracesController" => %w[index show].freeze,

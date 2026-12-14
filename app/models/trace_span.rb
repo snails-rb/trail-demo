@@ -153,11 +153,6 @@ class TraceSpan < Sqlx::Base
       row.nil? ? 0 : row["total"]
     end
 
-    def latest_start
-      row = row_by_sql("SELECT MAX(start_unix_nano) AS latest FROM trace_spans")
-      row.nil? ? nil : row["latest"]
-    end
-
     # Delete spans whose storage time is older than the cutoff. StorageBatch
     # owns the bounded loop and cutoff format; received_at is used instead of
     # the span start so a late-arriving batch is judged by when it reached this

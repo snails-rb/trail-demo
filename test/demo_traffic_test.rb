@@ -156,9 +156,9 @@ if Snails::Harness.file_selected?
       end
     end
 
-    # /up reports the newest stored log and trace; the trace list still serves
-    # the stored trace. The driver's log supplies the log timestamp.
-    test "serves the demo freshness on /up" do
+    # /up answers the framework liveness status only, without reading the
+    # stored tables; the trace list still serves the stored trace.
+    test "serves the liveness answer on /up" do
       post("/demo/traffic", headers: session_headers)
       assert_response(:accepted)
       logs = wait_for_logs
@@ -167,11 +167,7 @@ if Snails::Harness.file_selected?
       TraceSpan.insert_rows!(OtlpTracesDecoder.new(golden).rows)
       get("/up")
       assert_response(:ok)
-      body = @response.parsed_body
-      assert_equal("ok", body["status"])
-      assert_equal(true, body["demo"].is_a?(Hash))
-      assert_equal(true, body["demo"]["latest_log_ts"].is_a?(String))
-      assert_equal("1760000000123789000", body["demo"]["latest_trace_ts"])
+      assert_equal({ "status" => "ok" }, @response.parsed_body)
 
       get("/traces", headers: session_headers)
       assert_response(:ok)

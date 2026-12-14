@@ -13,8 +13,7 @@ module Snails
 
     def self.table
       [
-        # The name avoids the core's Snails::HealthController.
-        get("/up", DemoHealthController, :show),
+        get("/up", Snails::HealthController, :show),
         post("/v1/traces", Ingest::TracesController, :create),
         # The private query agent sends generated SQL here; it is not a public
         # browser route.
