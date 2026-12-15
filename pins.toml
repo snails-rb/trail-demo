@@ -1,11 +1,11 @@
 # Tool pins — flat TOML: every value is a quoted string; no tables, no arrays.
 # `snails sync` discovers this file, and `snails pins check` validates the
 # declaration.
-SPINEL_REV="1cc130b83"
+SPINEL_REV="6885b3227"
 
 # Core pin — a release version (vX.Y.Z), or a full commit for an edge pin.
 # The vendored snails-core/ must match it.
-SNALS_REV="292a777b3d4c14269dcae472ba4dab442afc8229"
+SNALS_REV="3587bfb7ba011bba8056b8d0586fbba861139e24"
 
 # Build source — "pin" vendors SNALS_REV; "checkout" vendors the core
 # checkout's working tree, so a build compiles it as it stands; "git" fetches
