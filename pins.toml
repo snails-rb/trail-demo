@@ -5,7 +5,7 @@ SPINEL_REV="6885b3227"
 
 # Core pin — a release version (vX.Y.Z), or a full commit for an edge pin.
 # The vendored snails-core/ must match it.
-SNALS_REV="013f64bc99962361c096d0918f530c33954b3379"
+SNALS_REV="e18583cc2027e9086fccb29fef46f058fe2bfc6b"
 
 # Build source — "pin" vendors SNALS_REV; "checkout" vendors the core
 # checkout's working tree, so a build compiles it as it stands; "git" fetches
