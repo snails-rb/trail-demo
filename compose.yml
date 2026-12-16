@@ -84,7 +84,9 @@ services:
       TRAIL_OPERATOR_TOKEN: ${TRAIL_OPERATOR_TOKEN:-}
       TRAIL_INGEST_TOKEN: ${TRAIL_INGEST_TOKEN:-}
       TRAIL_INGEST_LOOPBACK_ONLY: ${TRAIL_INGEST_LOOPBACK_ONLY:-1}
-      TRAIL_OTLP_ENDPOINT: ${TRAIL_OTLP_ENDPOINT:-http://127.0.0.1:3000}
+      # The worker traces back to the app service, not to its own loopback:
+      # nothing listens in the worker container.
+      TRAIL_OTLP_ENDPOINT: http://app:3000
       TRAIL_SAMPLE_RATE: ${TRAIL_SAMPLE_RATE:-1.0}
       TRAIL_CORS_ORIGINS: ${TRAIL_CORS_ORIGINS:-https://trail-demo.snails-rb.org}
       HOST_NAME: ${HOST_NAME:-trail-demo}
