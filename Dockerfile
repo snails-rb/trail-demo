@@ -23,7 +23,8 @@ COPY . .
 RUN --mount=type=cache,target=/root/.cache \
     test "$APP_NAME" != "unset" || { echo "APP_NAME build arg is required — run bin/build-image" >&2; exit 1; } \
  && spin build \
- && test -x "build/bin/${APP_NAME}"
+ && test -x "build/bin/${APP_NAME}" \
+ && test -x "build/bin/${APP_NAME}-worker"
 
 FROM debian:bookworm-slim AS runtime
 
@@ -57,6 +58,7 @@ WORKDIR /app
 VOLUME /snails/storage
 
 COPY --chown=app:app --from=app-build "/app/build/bin/${APP_NAME}" /usr/local/bin/app
+COPY --chown=app:app --from=app-build "/app/build/bin/${APP_NAME}-worker" /usr/local/bin/app-worker
 
 # The in-container migration runner (docker compose run app snails migrate …):
 # the snails CLI that bin/build-image/bin/compose stage into the context (the
