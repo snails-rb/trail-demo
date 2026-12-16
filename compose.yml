@@ -54,6 +54,8 @@ services:
       TRAIL_CORS_ORIGINS: ${TRAIL_CORS_ORIGINS:-https://trail-demo.snails-rb.org}
       HOST_NAME: ${HOST_NAME:-trail-demo}
       DEMO_DRIVER: ${DEMO_DRIVER:-1}
+      # The server only enqueues; the worker service below drains.
+      WORKER_CONCURRENCY: "0"
     volumes:
       - ./storage:/snails/storage
     healthcheck:
@@ -62,6 +64,39 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+
+  worker:
+    image: ${APP_IMAGE:-trail-demo:local}
+    command: ["/usr/local/bin/app-worker"]
+    restart: unless-stopped
+    logging:
+      driver: local
+      options:
+        max-size: "20m"
+        max-file: "5"
+        compress: "true"
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      SNAILS_ENV: production
+      DATABASE_PATH: /snails/storage/production.sqlite3
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-}
+      SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-604800}
+      TRAIL_OPERATOR_TOKEN: ${TRAIL_OPERATOR_TOKEN:-}
+      TRAIL_INGEST_TOKEN: ${TRAIL_INGEST_TOKEN:-}
+      TRAIL_INGEST_LOOPBACK_ONLY: ${TRAIL_INGEST_LOOPBACK_ONLY:-1}
+      TRAIL_OTLP_ENDPOINT: ${TRAIL_OTLP_ENDPOINT:-http://127.0.0.1:3000}
+      TRAIL_SAMPLE_RATE: ${TRAIL_SAMPLE_RATE:-1.0}
+      TRAIL_CORS_ORIGINS: ${TRAIL_CORS_ORIGINS:-https://trail-demo.snails-rb.org}
+      HOST_NAME: ${HOST_NAME:-trail-demo}
+      DEMO_DRIVER: ${DEMO_DRIVER:-1}
+      WORKER_CONCURRENCY: "1"
+    volumes:
+      - ./storage:/snails/storage
+    # The worker never listens, so the image's /up healthcheck cannot pass.
+    healthcheck:
+      disable: true
+    depends_on:
+      - app
 
   caddy:
     profiles: ["proxy"]
