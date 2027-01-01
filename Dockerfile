@@ -22,7 +22,7 @@ COPY . .
 
 RUN --mount=type=cache,target=/root/.cache \
     test "$APP_NAME" != "unset" || { echo "APP_NAME build arg is required — run bin/build-image" >&2; exit 1; } \
- && spin build \
+ && bash build/image-context/snails/cli/spin-build.sh /app \
  && test -x "build/bin/${APP_NAME}" \
  && test -x "build/bin/${APP_NAME}-worker"
 
